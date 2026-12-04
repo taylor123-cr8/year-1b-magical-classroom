@@ -1,0 +1,781 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Year 1B Magical Classroom</title>
+
+<style>
+
+* { box-sizing: border-box; }
+
+body {
+
+  margin: 0;
+
+  font-family: 'Trebuchet MS', Arial, sans-serif;
+
+  background: linear-gradient(135deg,#fce4f3,#e9ddff,#dff3ff);
+
+  color: #72547e;
+
+  text-align: center;
+
+  min-height: 100vh;
+
+  padding: 22px;
+
+}
+
+header { padding: 15px; }
+
+h1 {
+
+  font-size: clamp(32px,5vw,58px);
+
+  margin: 5px;
+
+}
+
+.subtitle { font-size: 20px; }
+
+main {
+
+  max-width: 1050px;
+
+  margin: auto;
+
+}
+
+.panel {
+
+  background: rgba(255,255,255,.88);
+
+  border: 3px solid white;
+
+  border-radius: 25px;
+
+  padding: 25px;
+
+  margin: 20px auto;
+
+  box-shadow: 0 8px 25px #9877a322;
+
+}
+
+h2 { font-size: 27px; }
+
+.status {
+
+  font-size: clamp(25px,4vw,40px);
+
+  font-weight: bold;
+
+  margin: 15px;
+
+}
+
+#meter {
+
+  height: 30px;
+
+  background: #eadff0;
+
+  border-radius: 30px;
+
+  overflow: hidden;
+
+  margin: 20px 0;
+
+}
+
+#bar {
+
+  height: 100%;
+
+  width: 0%;
+
+  background: #78cba7;
+
+  transition: width .1s;
+
+}
+
+#timer {
+
+  font-size: clamp(45px,8vw,75px);
+
+  font-weight: bold;
+
+  margin: 15px;
+
+}
+
+button {
+
+  border: 0;
+
+  border-radius: 18px;
+
+  padding: 17px 27px;
+
+  margin: 7px;
+
+  font-size: 19px;
+
+  font-weight: bold;
+
+  color: white;
+
+  background: #ae83c9;
+
+  cursor: pointer;
+
+}
+
+button:active { transform: scale(.97); }
+
+button:disabled { opacity: .5; }
+
+.start { background: #76b994; }
+
+.pause { background: #a68bc5; }
+
+.reset { background: #d68da9; }
+
+#message {
+
+  font-size: 19px;
+
+  min-height: 30px;
+
+}
+
+#collection {
+
+  display: grid;
+
+  grid-template-columns: repeat(auto-fit,minmax(125px,1fr));
+
+  gap: 14px;
+
+}
+
+.character {
+
+  background: #fff0fa;
+
+  border-radius: 20px;
+
+  padding: 15px 5px;
+
+  border: 2px solid #f1d7ed;
+
+}
+
+.character .emoji { font-size: 48px; }
+
+.character .name { font-weight: bold; }
+
+#surprise {
+
+  display: none;
+
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 10;
+
+  background: #8f72a9eF;
+
+  color: white;
+
+  align-items: center;
+
+  justify-content: center;
+
+  padding: 20px;
+
+}
+
+.surprise-box {
+
+  background: #fff4fb;
+
+  color: #795985;
+
+  border-radius: 30px;
+
+  padding: 35px;
+
+  width: min(500px,100%);
+
+  animation: pop .5s;
+
+}
+
+#surpriseEmoji { font-size: 110px; }
+
+@keyframes pop {
+
+  from { transform: scale(.3); opacity: 0; }
+
+  to { transform: scale(1); opacity: 1; }
+
+}
+
+input { accent-color: #a77ac0; }
+
+footer { padding: 20px; font-size: 14px; }
+
+@media(max-width:600px) {
+
+  body { padding: 8px; }
+
+  .panel { padding: 15px; }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+  <h1>✨ Magical Classroom ✨</h1>
+
+  <div class="subtitle">Welcome to Year 1B! 🦄</div>
+
+</header>
+
+<main>
+
+<section class="panel">
+
+  <h2>🌸 Our Classroom Noise Meter 🌸</h2>
+
+  <div class="status" id="status">Ready to begin!</div>
+
+  <div id="meter"><div id="bar"></div></div>
+
+  <p id="noiseText">Waiting for microphone...</p>
+
+  <p>Keep the classroom quiet to earn magical characters!</p>
+
+  <div id="timer">02:00</div>
+
+  <div id="message">Two minutes of quiet unlocks a surprise!</div>
+
+  <button class="start" id="startBtn" onclick="startGame()">▶ START</button>
+
+  <button class="pause" onclick="pauseGame()">Ⅱ PAUSE</button>
+
+  <button class="reset" onclick="resetGame()">↻ RESET LESSON</button>
+
+</section>
+
+<section class="panel">
+
+  <h2>🎚️ Noise Sensitivity</h2>
+
+  <p>Adjust how quiet the classroom needs to be.</p>
+
+  <input id="sensitivity" type="range" min="1" max="10" value="4">
+
+  <p id="sensitivityText">Sensitivity: 4</p>
+
+  <small>Start at 4 and adjust after testing your classroom.</small>
+
+</section>
+
+<section class="panel">
+
+  <h2>🧚 Our Magical Collection</h2>
+
+  <p id="count">0 characters collected</p>
+
+  <div id="collection"></div>
+
+</section>
+
+</main>
+
+<div id="surprise">
+
+  <div class="surprise-box">
+
+    <h2>🎉 YOU UNLOCKED A NEW FRIEND! 🎉</h2>
+
+    <div id="surpriseEmoji"></div>
+
+    <h2 id="surpriseName"></h2>
+
+    <p>A magical new friend has joined your collection!</p>
+
+    <button onclick="closeSurprise()">YAY! 🩷</button>
+
+  </div>
+
+</div>
+
+<footer>
+
+  Made with love for Year 1B ✨
+
+</footer>
+
+<script>
+
+const characters = [
+
+  {emoji:"🦄",name:"Sparkle the Unicorn"},
+
+  {emoji:"🐰",name:"Cotton the Bunny"},
+
+  {emoji:"🐱",name:"Luna the Kitty"},
+
+  {emoji:"🧚",name:"Petal the Fairy"},
+
+  {emoji:"🐻",name:"Honey the Bear"},
+
+  {emoji:"🐸",name:"Daisy the Frog"},
+
+  {emoji:"🐼",name:"Mochi the Panda"},
+
+  {emoji:"🦋",name:"Twinkle the Butterfly"},
+
+  {emoji:"🐨",name:"Cloud the Koala"},
+
+  {emoji:"🐣",name:"Sunny the Chick"},
+
+  {emoji:"🦊",name:"Peach the Fox"},
+
+  {emoji:"🐉",name:"Pudding the Dragon"},
+
+  {emoji:"🐧",name:"Pebble the Penguin"},
+
+  {emoji:"🐶",name:"Biscuit the Puppy"},
+
+  {emoji:"🦌",name:"Willow the Deer"},
+
+  {emoji:"🐙",name:"Bubbles the Octopus"}
+
+];
+
+let collected = JSON.parse(
+
+  localStorage.getItem("year1bCollection") || "[]"
+
+);
+
+let audioContext;
+
+let analyser;
+
+let microphone;
+
+let stream;
+
+let running = false;
+
+let quietSeconds = 0;
+
+let lastTime = 0;
+
+let animationId;
+
+const startBtn = document.getElementById("startBtn");
+
+const sensitivity = document.getElementById("sensitivity");
+
+function saveCollection() {
+
+  localStorage.setItem(
+
+    "year1bCollection",
+
+    JSON.stringify(collected)
+
+  );
+
+}
+
+function renderCollection() {
+
+  const gallery = document.getElementById("collection");
+
+  gallery.innerHTML = "";
+
+  document.getElementById("count").textContent =
+
+    collected.length + " characters collected";
+
+  collected.forEach(index => {
+
+    const character = characters[index];
+
+    const card = document.createElement("div");
+
+    card.className = "character";
+
+    const emoji = document.createElement("div");
+
+    emoji.className = "emoji";
+
+    emoji.textContent = character.emoji;
+
+    const name = document.createElement("div");
+
+    name.className = "name";
+
+    name.textContent = character.name;
+
+    card.append(emoji,name);
+
+    gallery.appendChild(card);
+
+  });
+
+}
+
+function showStatus(text,colour) {
+
+  document.getElementById("status").textContent = text;
+
+  document.getElementById("status").style.color = colour;
+
+}
+
+function stopMicrophone() {
+
+  if (animationId) cancelAnimationFrame(animationId);
+
+  animationId = null;
+
+  if (stream) {
+
+    stream.getTracks().forEach(track => track.stop());
+
+    stream = null;
+
+  }
+
+  if (audioContext) {
+
+    audioContext.close();
+
+    audioContext = null;
+
+  }
+
+}
+
+async function startGame() {
+
+  if (running) return;
+
+  if (!navigator.mediaDevices ||
+
+      !navigator.mediaDevices.getUserMedia) {
+
+    document.getElementById("message").textContent =
+
+      "Microphone unavailable. Open this website in a supported browser over HTTPS.";
+
+    return;
+
+  }
+
+  startBtn.disabled = true;
+
+  document.getElementById("message").textContent =
+
+    "Please allow microphone access...";
+
+  try {
+
+    stream = await navigator.mediaDevices.getUserMedia({
+
+      audio: {
+
+        echoCancellation: false,
+
+        noiseSuppression: false,
+
+        autoGainControl: false
+
+      }
+
+    });
+
+    const AudioContextClass =
+
+      window.AudioContext || window.webkitAudioContext;
+
+    if (!AudioContextClass) {
+
+      throw new Error("Audio measurement is not supported.");
+
+    }
+
+    audioContext = new AudioContextClass();
+
+    await audioContext.resume();
+
+    analyser = audioContext.createAnalyser();
+
+    analyser.fftSize = 2048;
+
+    microphone = audioContext.createMediaStreamSource(stream);
+
+    microphone.connect(analyser);
+
+    running = true;
+
+    lastTime = performance.now();
+
+    showStatus("Listening... 🌸","#a17ab5");
+
+    document.getElementById("message").textContent =
+
+      "Let's earn a magical friend!";
+
+    startBtn.disabled = false;
+
+    animationId = requestAnimationFrame(updateMeter);
+
+  } catch (error) {
+
+    stopMicrophone();
+
+    startBtn.disabled = false;
+
+    showStatus("Microphone not available","#ce7193");
+
+    document.getElementById("message").textContent =
+
+      "Please allow microphone access in your browser settings and try again.";
+
+  }
+
+}
+
+function updateMeter(now) {
+
+  if (!running) return;
+
+  const elapsed = Math.min((now - lastTime) / 1000, 0.1);
+
+  lastTime = now;
+
+  const data = new Uint8Array(analyser.fftSize);
+
+  analyser.getByteTimeDomainData(data);
+
+  let sum = 0;
+
+  for (let i = 0; i < data.length; i++) {
+
+    const sample = (data[i] - 128) / 128;
+
+    sum += sample * sample;
+
+  }
+
+  const volume = Math.sqrt(sum / data.length);
+
+  const percent = Math.min(100, volume * 500);
+
+  document.getElementById("bar").style.width =
+
+    percent + "%";
+
+  const threshold = Number(sensitivity.value) * 0.01;
+
+  const quiet = volume < threshold;
+
+  if (quiet) {
+
+    quietSeconds += elapsed;
+
+    showStatus("🌸 LOVELY AND QUIET! 🌸","#62ad8c");
+
+    document.getElementById("bar").style.background =
+
+      "#78cba7";
+
+    document.getElementById("noiseText").textContent =
+
+      "Beautiful quiet voices!";
+
+    document.getElementById("message").textContent =
+
+      "Keep going! Your surprise is getting closer.";
+
+  } else {
+
+    quietSeconds = 0;
+
+    showStatus("A LITTLE TOO LOUD! 💗","#d47c9e");
+
+    document.getElementById("bar").style.background =
+
+      "#e58a9c";
+
+    document.getElementById("noiseText").textContent =
+
+      "The noise level is above our quiet limit.";
+
+    document.getElementById("message").textContent =
+
+      "Let's try two quiet minutes again!";
+
+  }
+
+  const remaining = Math.max(0,120 - quietSeconds);
+
+  const minutes = Math.floor(remaining / 60);
+
+  const seconds = Math.floor(remaining % 60);
+
+  document.getElementById("timer").textContent =
+
+    String(minutes).padStart(2,"0") + ":" +
+
+    String(seconds).padStart(2,"0");
+
+  if (quietSeconds >= 120) {
+
+    unlockCharacter();
+
+    quietSeconds = 0;
+
+  }
+
+  animationId = requestAnimationFrame(updateMeter);
+
+}
+
+function unlockCharacter() {
+
+  const available = characters
+
+    .map((character,index) => index)
+
+    .filter(index => !collected.includes(index));
+
+  if (available.length === 0) {
+
+    document.getElementById("message").textContent =
+
+      "You've collected every magical friend! ✨";
+
+    return;
+
+  }
+
+  const index = available[
+
+    Math.floor(Math.random() * available.length)
+
+  ];
+
+  collected.push(index);
+
+  saveCollection();
+
+  renderCollection();
+
+  document.getElementById("surpriseEmoji").textContent =
+
+    characters[index].emoji;
+
+  document.getElementById("surpriseName").textContent =
+
+    characters[index].name;
+
+  document.getElementById("surprise").style.display =
+
+    "flex";
+
+}
+
+function closeSurprise() {
+
+  document.getElementById("surprise").style.display =
+
+    "none";
+
+}
+
+function pauseGame() {
+
+  if (!running) return;
+
+  running = false;
+
+  stopMicrophone();
+
+  startBtn.disabled = false;
+
+  showStatus("PAUSED 🌷","#a17ab5");
+
+  document.getElementById("message").textContent =
+
+    "Take a little break. Press START to continue.";
+
+  document.getElementById("bar").style.width = "0%";
+
+}
+
+function resetGame() {
+
+  running = false;
+
+  stopMicrophone();
+
+  quietSeconds = 0;
+
+  startBtn.disabled = false;
+
+  document.getElementById("timer").textContent = "02:00";
+
+  document.getElementById("bar").style.width = "0%";
+
+  document.getElementById("noiseText").textContent =
+
+    "Waiting for microphone...";
+
+  showStatus("Ready to begin! 🌸","#a17ab5");
+
+  document.getElementById("message").textContent =
+
+    "Two minutes of quiet unlocks a surprise!";
+
+}
+
+sensitivity.addEventListener("input", () => {
+
+  document.getElementById("sensitivityText").textContent =
+
+    "Sensitivity: " + sensitivity.value;
+
+});
+
+renderCollection();
+
+</script>
+
+</body>
+
+</html>
