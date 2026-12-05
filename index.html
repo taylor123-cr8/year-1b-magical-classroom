@@ -3,307 +3,823 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Magical Block Worlds | Year 1B</title>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=DM+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magical Block Worlds</title>
 <style>
-:root{--ink:#34334a;--muted:#85849a;--purple:#8878d9;--cream:#fbf9f4;--line:#eeebf3}
+:root {
+  --purple:#7955c9;
+  --deep:#49318b;
+  --pink:#f4a9dc;
+  --blue:#9bcbf5;
+  --green:#a9df87;
+  --cream:#fffaff;
+  --ink:#382b60;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif}
-button,input,select{font:inherit}button{cursor:pointer}
-header{display:flex;align-items:center;justify-content:space-between;padding:17px 5%;background:white;border-bottom:1px solid var(--line);gap:12px}
-.brand{display:flex;align-items:center;gap:12px}.brand-icon{width:45px;height:45px;display:grid;place-items:center;background:#eee9ff;border-radius:15px;font-size:25px}
-.brand h1{font:900 19px Nunito;margin:0}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}
-.header-actions{display:flex;gap:8px}
-.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:800;font-size:13px}
-.btn-purple,.btn-start{background:var(--purple);color:white}.btn-light{background:#f2effb;color:#665a9d}.btn-pause{background:#eeeaf8;color:#665a9d}.btn-reset{background:#f8edf2;color:#a15f80}
-main{max-width:1120px;margin:auto;padding:30px 22px 60px}
-.welcome{padding:30px;border-radius:24px;background:linear-gradient(120deg,#eeeaff,#fceaf4 55%,#e9f4ff);margin-bottom:22px;position:relative;overflow:hidden}
-.welcome h2{font:900 clamp(25px,4vw,36px) Nunito;margin:0 0 7px}.welcome p{color:#706d89;margin:0;font-size:14px}
-.welcome-decoration{position:absolute;right:35px;top:15px;font-size:70px;opacity:.75}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
-.stat,.panel{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px rgba(65,55,100,.07)}
-.stat{padding:18px}.stat-label{color:var(--muted);font-size:12px;font-weight:700}.stat-number{font:900 27px Nunito;margin-top:5px}
-.content-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:start}
-.panel{padding:23px;margin-bottom:20px}.panel h3{font:900 19px Nunito;margin:0 0 5px}.subheading{color:var(--muted);font-size:13px;margin:0 0 20px}
-.sound-portal{text-align:center;background:linear-gradient(160deg,#f5f1ff,#fff8fc)}
-.orb{width:145px;height:145px;border-radius:50%;margin:20px auto;display:grid;place-items:center;font-size:57px;background:radial-gradient(circle at 35% 30%,white,#d9cdfc 50%,#a99be7);box-shadow:0 0 0 12px rgba(180,163,235,.12),0 12px 35px rgba(130,105,190,.2);transition:transform .3s}
-.orb.listening{animation:pulse 1.5s infinite}@keyframes pulse{50%{transform:scale(1.08)}}
-.sound-status{font:800 17px Nunito;margin:10px 0 5px}.sound-description{color:var(--muted);font-size:12px;min-height:18px}
-.meter{height:13px;background:#eeeaf5;border-radius:20px;overflow:hidden;margin:20px 0 8px}.meter-fill{height:100%;width:0;background:linear-gradient(90deg,#a9d9c8,#f0d58b,#ec9fbd);border-radius:20px;transition:width .15s}
-.meter-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:10px}
-.timer{font:900 38px Nunito;margin:15px 0;color:#7565bd}
-.portal-buttons{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:17px}
-.setting-row{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;margin-top:18px}
-input[type=range]{width:100%;accent-color:var(--purple)}
-.progress-track{height:10px;background:#f0edf5;border-radius:20px;overflow:hidden;margin:12px 0}
-.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#a9d9c8,#a9c9ec);border-radius:20px}
-.world-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.world{border:1px solid var(--line);border-radius:17px;padding:16px;background:white}
-.world-art{font-size:31px;margin-bottom:9px}.world h4{font:900 14px Nunito;margin:0 0 5px}.world p{color:var(--muted);font-size:11px;margin:0}
-.world.locked{opacity:.55;background:#f8f7fa}
-.collection-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.collectible{background:#faf8fd;border:1px solid var(--line);border-radius:15px;text-align:center;padding:12px 5px}
-.character{font-size:30px}.character-name{font-size:10px;font-weight:800;margin-top:5px}
-.collectible.not-found{filter:grayscale(1);opacity:.35}
-.notice{background:#f5f2ff;color:#7165a5;border-radius:13px;padding:13px;font-size:12px;line-height:1.5;margin-top:15px}
-.modal-backdrop{position:fixed;inset:0;background:rgba(38,32,57,.45);z-index:10;display:none;align-items:center;justify-content:center;padding:15px}
-.modal-backdrop.open{display:flex}.modal{width:min(650px,100%);max-height:88vh;overflow-y:auto;background:white;border-radius:22px;padding:24px;box-shadow:0 20px 70px rgba(0,0,0,.2)}
-.modal-header{display:flex;justify-content:space-between;align-items:center;gap:10px}.modal-header h2{font:900 22px Nunito;margin:0}
-.close-btn{border:0;background:#f2eff7;border-radius:10px;padding:8px 12px}
-.teacher-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:20px 0}
-.teacher-tab{border:0;padding:9px 13px;border-radius:10px;background:#f3f0f8;color:#71698a;font-size:12px;font-weight:800}
-.teacher-tab.active{background:#8878d9;color:white}
-.teacher-section{display:none}.teacher-section.active{display:block}
-.field{margin:15px 0}.field label{display:block;font-size:12px;font-weight:800;margin-bottom:7px}
-.field input,.field select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink)}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:15px}
-@media(max-width:750px){header{padding:13px 4%}.brand h1{font-size:16px}.header-actions .btn{padding:9px 10px;font-size:11px}main{padding:20px 13px 40px}.welcome{padding:23px}.welcome-decoration{font-size:45px;right:15px;top:20px}.content-grid{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:13px}.stat-number{font-size:22px}.panel{padding:18px}}
-@media(max-width:390px){.collection-grid{grid-template-columns:repeat(3,1fr)}}
+body {
+  margin:0;
+  font-family: "Trebuchet MS",Arial,sans-serif;
+  color:var(--ink);
+  background:linear-gradient(135deg,#e9e3ff,#fceafa,#e1f3ff);
+  min-height:100vh;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.app {
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:225px 1fr;
+}
+.sidebar {
+  background:linear-gradient(180deg,#9a78e4,#7052bd);
+  padding:22px 15px;
+  color:white;
+  display:flex;
+  flex-direction:column;
+  gap:13px;
+  box-shadow:5px 0 25px #5a3b9520;
+  z-index:2;
+}
+.logo {
+  font-size:27px;
+  line-height:1.05;
+  font-weight:1000;
+  text-align:center;
+  padding:12px 5px 25px;
+  text-shadow:2px 3px 0 #54348b;
+}
+.logo span{color:#ffe38b}
+.nav {
+  border:1px solid #ffffff55;
+  border-radius:19px;
+  padding:14px;
+  color:white;
+  background:#ffffff22;
+  font-weight:800;
+  text-align:left;
+  transition:.2s;
+}
+.nav:hover,.nav.active{background:#ffffff55;transform:translateX(3px)}
+.class-tag {
+  margin-top:auto;
+  background:#ffffff30;
+  border-radius:20px;
+  padding:17px;
+  text-align:center;
+  line-height:1.7;
+}
+main{min-width:0;padding:22px 26px 35px}
+.topbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:16px;
+}
+.friend-tag,.points,.round-btn {
+  background:#ffffffd9;
+  border:1px solid #fff;
+  box-shadow:0 5px 18px #5740a01c;
+  border-radius:30px;
+  padding:10px 18px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-weight:900;
+}
+.friend-tag{font-size:15px}
+.points{color:#6842ac;font-size:20px}
+.round-btn{font-size:22px;border:0}
+.top-actions{display:flex;gap:10px;align-items:center}
+.mini-zima{width:55px;height:55px}
+.hero {
+  position:relative;
+  overflow:hidden;
+  min-height:470px;
+  border-radius:32px;
+  padding:26px;
+  background:
+    radial-gradient(ellipse at 15% 80%,#c2e7b4 0 12%,transparent 33%),
+    radial-gradient(ellipse at 85% 75%,#9ed4f0 0 15%,transparent 36%),
+    linear-gradient(145deg,#a7d9f7,#d7c5ff 52%,#f9d9f0);
+  box-shadow:0 12px 35px #62449b22;
+}
+.hero:before {
+  content:"";
+  position:absolute;
+  width:500px;height:250px;
+  bottom:-110px;left:15%;
+  border-radius:50%;
+  background:linear-gradient(#9acb8c,#5d9c76);
+  box-shadow:300px -15px 0 15px #83bd91,-330px -5px 0 25px #b6d99c;
+}
+.hero:after {
+  content:"✦   ·       ✧       ·    ✦       ·       ✧";
+  position:absolute;inset:35px 0 auto;
+  text-align:center;color:#fff3a4;
+  font-size:28px;letter-spacing:24px;
+  pointer-events:none;
+}
+.castle {
+  position:absolute;right:20%;top:30px;
+  font-size:80px;filter:drop-shadow(0 8px 6px #7352a344);
+  opacity:.85;
+}
+.floating-island {
+  position:absolute;right:3%;top:40%;
+  width:130px;height:85px;
+  border-radius:50% 50% 30% 30%;
+  background:linear-gradient(#91c98c 55%,#8b6bc2 56%);
+  transform:rotate(-8deg);
+  box-shadow:0 18px 0 -5px #7352a5;
+}
+.hero-content {
+  position:relative;z-index:1;
+  display:grid;
+  grid-template-columns:minmax(220px,1fr) minmax(230px,330px);
+  gap:20px;align-items:center;
+  min-height:390px;
+}
+.zima-stage {
+  display:flex;align-items:center;justify-content:center;
+  min-height:340px;position:relative;
+}
+.zima-svg{width:min(100%,360px);height:auto;filter:drop-shadow(0 15px 10px #48317c30)}
+.speech {
+  background:#fff9ff;
+  border:3px solid #fff;
+  border-radius:26px;
+  padding:21px;
+  font-size:21px;
+  line-height:1.4;
+  font-weight:900;
+  box-shadow:0 8px 25px #6144a422;
+  position:relative;
+}
+.speech:after{
+ content:"";position:absolute;left:-16px;bottom:30px;
+ border-width:12px 18px 12px 0;border-style:solid;
+ border-color:transparent #fff9ff transparent transparent;
+}
+.speech small{display:block;color:#8066bd;font-size:14px;margin-top:8px}
+.hero-side{display:flex;flex-direction:column;gap:17px;z-index:1}
+.noise-card {
+  background:#fffaffed;
+  border:3px solid white;
+  border-radius:27px;
+  padding:20px;
+  box-shadow:0 8px 25px #6144a422;
+}
+.noise-head{display:flex;justify-content:space-between;align-items:center;font-weight:1000;font-size:19px}
+.noise-star{font-size:27px}
+.noise-track {
+  height:31px;
+  border-radius:30px;
+  background:#e3d5f5;
+  margin:15px 0 8px;
+  overflow:hidden;
+  border:3px solid #d4c0ed;
+}
+.noise-fill {
+  height:100%;width:0%;
+  border-radius:30px;
+  background:linear-gradient(90deg,#8bdb68,#b5e76c);
+  transition:width .25s,background .25s;
+}
+.noise-status{text-align:center;font-weight:1000;font-size:19px;color:#6743a5}
+.noise-number{text-align:center;font-size:13px;color:#8876aa;margin-top:4px}
+.sensitivity{margin-top:17px}
+.sensitivity label{font-size:14px;font-weight:900;display:block;margin-bottom:8px}
+input[type=range]{width:100%;accent-color:#9368dc}
+.noise-controls{display:flex;gap:8px;margin-top:14px}
+.action {
+  border:0;border-radius:15px;padding:12px 15px;
+  background:#8061d0;color:white;font-weight:900;
+  box-shadow:0 4px 0 #60439f;
+}
+.action.secondary{background:#eee6fb;color:#63499a;box-shadow:0 4px 0 #d4c4ed}
+.action.pink{background:#f4c9e5;color:#8e4c83;box-shadow:0 4px 0 #dba6cc}
+.action.green{background:#a9df87;color:#376e42;box-shadow:0 4px 0 #7db65e}
+.action:active{transform:translateY(3px);box-shadow:none}
+.action:disabled{opacity:.5;cursor:not-allowed}
+.section-title{font-size:25px;font-weight:1000;margin:23px 0 14px}
+.kingdoms {
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;
+}
+.kingdom {
+  border:3px solid white;
+  border-radius:23px;
+  overflow:hidden;
+  background:#ffffffd9;
+  box-shadow:0 7px 20px #58418e19;
+  text-align:center;
+  padding:0 0 14px;
+  transition:.2s;
+}
+.kingdom:hover{transform:translateY(-4px)}
+.king-art {
+  height:135px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:65px;
+  position:relative;overflow:hidden;
+}
+.king-art:before,.king-art:after{
+ content:"";position:absolute;border-radius:50%;
+ background:#ffffff55;width:90px;height:90px;
+}
+.king-art:after{width:40px;height:40px;left:15%;top:15%}
+.kingdom:nth-child(1) .king-art{background:linear-gradient(#f8c4e7,#ffdfae)}
+.kingdom:nth-child(2) .king-art{background:linear-gradient(#b7e7b0,#7dbb99)}
+.kingdom:nth-child(3) .king-art{background:linear-gradient(#a9d8ff,#d7c9ff)}
+.kingdom:nth-child(4) .king-art{background:linear-gradient(#b7b0fa,#8c83d3)}
+.king-art span{position:relative;z-index:1;filter:drop-shadow(0 6px 4px #48317c35)}
+.kingdom h3{margin:10px 5px 4px;font-size:16px}
+.kingdom p{font-size:12px;color:#82739e;margin:0 8px 10px}
+.kingdom .action{padding:9px 13px;font-size:13px}
+.locked{filter:grayscale(.45);opacity:.65}
+.locked .king-art:before{content:"🔒";font-size:28px;display:grid;place-items:center;z-index:3;background:#ffffffbb}
+.reward-strip {
+  display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:18px;
+}
+.reward-box {
+  border-radius:23px;padding:17px;
+  background:#ffffffd9;border:2px solid white;
+  display:flex;align-items:center;gap:14px;
+}
+.reward-box strong{display:block;font-size:17px}
+.reward-box small{color:#84739f}
+.reward-visual{font-size:37px}
+.view{display:none}
+.view.active{display:block}
+.panel {
+  background:#ffffffdb;border:2px solid white;
+  border-radius:26px;padding:22px;
+  box-shadow:0 8px 25px #6144a418;
+}
+.panel h2{margin-top:0}
+.costume-grid,.character-grid {
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px;
+}
+.costume {
+ background:#f7f0ff;border:2px solid white;
+ border-radius:19px;padding:14px;text-align:center;
+}
+.costume .item-art{font-size:42px;display:block;margin-bottom:7px}
+.costume h3{font-size:15px;margin:5px}
+.costume p{font-size:12px;color:#8878a5}
+.costume button{margin-top:5px}
+.character-card{
+ background:#f6efff;border-radius:20px;padding:15px;text-align:center;
+}
+.character-card svg{width:100%;max-width:130px}
+.teacher-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.setting{background:#f7f1ff;border-radius:18px;padding:15px}
+.setting label{font-weight:900;display:block;margin-bottom:8px}
+.setting input[type=text],.setting input[type=number],.setting select{
+ width:100%;padding:11px;border:2px solid #e0d4f3;border-radius:12px;background:white;color:var(--ink)
+}
+.modal-bg{
+ display:none;position:fixed;inset:0;background:#2c1d4dbb;
+ z-index:10;align-items:center;justify-content:center;padding:15px;
+}
+.modal-bg.show{display:flex}
+.modal{
+ background:#fffaff;border-radius:26px;padding:23px;
+ width:min(650px,100%);max-height:90vh;overflow:auto;
+ box-shadow:0 15px 50px #25154155;
+}
+.modal-head{display:flex;justify-content:space-between;align-items:center}
+.close{border:0;background:#eee4fa;border-radius:50%;width:38px;height:38px;font-size:22px}
+.mobile-nav{display:none}
+#toast{
+ position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+ background:#53388f;color:white;padding:13px 20px;border-radius:30px;
+ z-index:20;display:none;box-shadow:0 5px 20px #33204a55;
+ font-weight:900;text-align:center;
+}
+body.custom-bg{background-size:cover;background-position:center;background-attachment:fixed}
+body.custom-bg .app{background:#ffffff42}
+@media(max-width:900px){
+ .app{grid-template-columns:1fr}
+ .sidebar{display:none}
+ main{padding:12px}
+ .mobile-nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 13px}
+ .mobile-nav .nav{white-space:nowrap;padding:10px 13px;font-size:13px}
+ .hero{padding:16px;min-height:0}
+ .hero-content{grid-template-columns:1fr;gap:10px}
+ .zima-stage{min-height:240px}
+ .zima-svg{max-width:250px}
+ .hero-side{display:grid;grid-template-columns:1fr}
+ .speech{font-size:17px}
+ .kingdoms{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .king-art{height:110px}
+ .topbar{flex-wrap:wrap}
+ .teacher-grid{grid-template-columns:1fr}
+}
+@media(max-width:430px){
+ .friend-tag{font-size:12px;padding:7px 10px}
+ .mini-zima{width:42px;height:42px}
+ .points{font-size:15px;padding:9px 12px}
+ .round-btn{font-size:18px;padding:8px 11px}
+ .kingdoms{gap:8px}
+ .kingdom h3{font-size:14px}
+ .reward-strip{grid-template-columns:1fr}
+ .noise-card{padding:15px}
+}
 </style>
 </head>
 <body>
-<header>
-<div class="brand"><div class="brand-icon">🌙</div><div><h1>Magical Block Worlds</h1><p id="headerClassName">Year 1B Adventure</p></div></div>
-<div class="header-actions"><button class="btn btn-light" onclick="openClassMenu()">Classes</button><button class="btn btn-purple" onclick="openTeacher()">Teacher Centre</button></div>
-</header>
+<div class="app">
+<aside class="sidebar">
+  <div class="logo">Magical<br><span>Block Worlds</span></div>
+  <button class="nav active" data-view="home">⌂ &nbsp; Home</button>
+  <button class="nav" data-view="rewards">🏆 &nbsp; Rewards</button>
+  <button class="nav" data-view="dress">✦ &nbsp; Dress Up Zima</button>
+  <button class="nav" data-view="worlds">Worlds</button>
+  <button class="nav" data-view="teacher">Teacher Centre</button>
+  <div class="class-tag"><strong id="classNameSide">Year 1B</strong><br>Welcome, adventurers!<br>✦</div>
+</aside>
 <main>
-<section class="welcome"><div class="welcome-decoration">✨🏰</div><h2>Ready for a little magic?</h2><p>Work together, keep the classroom calm and discover magical new friends!</p></section>
-<section class="stats">
-<div class="stat"><div class="stat-label">⭐ Class points</div><div class="stat-number" id="pointsDisplay">0</div></div>
-<div class="stat"><div class="stat-label">🐾 Friends found</div><div class="stat-number" id="friendsDisplay">0 / 16</div></div>
-<div class="stat"><div class="stat-label">🌍 Worlds open</div><div class="stat-number" id="worldsDisplay">1 / 5</div></div>
-</section>
-<div class="content-grid"><div>
-<section class="panel sound-portal">
-<h3>🔮 The Quietness Portal</h3><p class="subheading">Can our class stay quiet long enough to earn a new friend?</p>
-<div class="orb" id="soundOrb">🐉</div><div class="sound-status" id="soundStatus">The portal is sleeping</div><div class="sound-description" id="soundDescription">Press start when everyone is ready!</div>
-<div class="meter"><div class="meter-fill" id="meterFill"></div></div><div class="meter-labels"><span>🤫 Quiet</span><span>🔊 Loud</span></div>
-<div class="timer" id="timerDisplay">02:00</div>
-<div class="portal-buttons"><button class="btn btn-start" id="startButton" onclick="startQuest()">Start quest ✨</button><button class="btn btn-pause" onclick="pauseQuest()">Pause</button><button class="btn btn-reset" onclick="resetQuest()">Reset</button></div>
-<div class="setting-row"><label for="sensitivity">Microphone sensitivity</label><span id="sensitivityValue">5</span></div>
-<input type="range" id="sensitivity" min="1" max="10" value="5" oninput="changeSensitivity(this.value)">
-<div class="notice" id="portalMessage">Your microphone measures classroom sound. It does not record or save conversations.</div>
-</section>
-<section class="panel"><h3>🗺️ Explore the worlds</h3><p class="subheading">Collect points to unlock magical places.</p><div class="world-grid" id="worldGrid"></div></section>
-<section class="panel"><h3>🎒 Your magical collection</h3><p class="subheading">Every quiet quest could help you discover a new friend.</p><div class="collection-grid" id="collectionGrid"></div></section>
-</div>
-<div>
-<section class="panel"><h3>🏆 Class adventure</h3><p class="subheading">Every little step earns us something magical.</p><div class="stat-label">Progress to next celebration</div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><div class="setting-row"><strong id="progressText">0 points collected</strong><span id="goalText">Goal: 100</span></div><div class="notice" id="encouragement">Every quiet moment helps our adventure grow. You can do it!</div></section>
-<section class="panel"><h3>🌟 Today's reminder</h3><p class="subheading">Our classroom adventure rules</p><div class="notice">🤫 Use quiet voices.<br><br>🤝 Help your classmates.<br><br>💛 Try your best.<br><br>✨ Celebrate everyone's progress.</div></section>
-</div></div>
-</main>
-<footer>Made for little learners with big imaginations ✨</footer>
+  <div class="topbar">
+    <div class="friend-tag">
+      <svg class="mini-zima" viewBox="0 0 200 200" aria-label="Zima">
+        <use href="#zimaBody"/>
+      </svg>
+      <div>Your Class Friend<br><strong id="zimaNameTop">Zima</strong></div>
+    </div>
+    <div class="top-actions">
+      <div class="points">★ <span id="pointsTop">0</span></div>
+      <button class="round-btn" onclick="showView('dress')" aria-label="Wardrobe">♧</button>
+      <button class="round-btn" onclick="showView('teacher')" aria-label="Settings">⚙</button>
+    </div>
+  </div>
+  <div class="mobile-nav">
+    <button class="nav active" data-view="home">Home</button>
+    <button class="nav" data-view="rewards">Rewards</button>
+    <button class="nav" data-view="dress">Dress Up</button>
+    <button class="nav" data-view="worlds">Worlds</button>
+    <button class="nav" data-view="teacher">Teacher</button>
+  </div>
 
-<div class="modal-backdrop" id="teacherModal"><div class="modal">
-<div class="modal-header"><h2>⚙️ Teacher Control Centre</h2><button class="close-btn" onclick="closeTeacher()">✕</button></div>
-<div class="teacher-tabs">
-<button class="teacher-tab active" onclick="showTeacherTab('overview',this)">Overview</button>
-<button class="teacher-tab" onclick="showTeacherTab('settings',this)">Settings</button>
-<button class="teacher-tab" onclick="showTeacherTab('rewards',this)">Rewards</button>
-<button class="teacher-tab" onclick="showTeacherTab('classes',this)">Classes</button>
+  <section id="home" class="view active">
+    <div class="hero">
+      <div class="castle">🏰</div>
+      <div class="floating-island"></div>
+      <div class="hero-content">
+        <div class="zima-stage">
+          <svg class="zima-svg" viewBox="0 0 340 350" role="img" aria-label="Zima, a blue and purple baby dragon with green eyes">
+            <defs>
+              <linearGradient id="fur" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a9d9ff"/><stop offset=".55" stop-color="#9b80dc"/><stop offset="1" stop-color="#7355b7"/></linearGradient>
+              <linearGradient id="belly" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e8dcff"/><stop offset="1" stop-color="#b8a1e8"/></linearGradient>
+              <linearGradient id="wing" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d7b9ff"/><stop offset="1" stop-color="#8d75d0"/></linearGradient>
+            </defs>
+            <!-- tail -->
+            <path d="M235 260 Q320 270 295 205 Q280 175 255 205" fill="none" stroke="#8066c5" stroke-width="31" stroke-linecap="round"/>
+            <path d="M289 207 Q325 180 316 160 Q288 165 276 188" fill="#a88ce0"/>
+            <!-- wings -->
+            <path d="M95 205 Q5 105 32 75 Q85 87 120 155Z" fill="url(#wing)" stroke="#8067bf" stroke-width="5"/>
+            <path d="M245 205 Q330 105 305 75 Q255 87 220 155Z" fill="url(#wing)" stroke="#8067bf" stroke-width="5"/>
+            <path d="M45 92 Q70 128 96 157 M295 92 Q270 128 244 157" fill="none" stroke="#e9d8ff" stroke-width="5" stroke-linecap="round"/>
+            <!-- ears -->
+            <path d="M80 115 Q25 35 72 44 Q115 50 125 118" fill="#9679d4" stroke="#7457b9" stroke-width="5"/>
+            <path d="M260 115 Q315 35 268 44 Q225 50 215 118" fill="#9679d4" stroke="#7457b9" stroke-width="5"/>
+            <path d="M73 75 Q86 77 100 112 M267 75 Q254 77 240 112" fill="none" stroke="#f4c7ed" stroke-width="10" stroke-linecap="round"/>
+            <!-- body -->
+            <ellipse cx="170" cy="260" rx="91" ry="77" fill="url(#fur)" stroke="#7558b9" stroke-width="5"/>
+            <ellipse cx="170" cy="276" rx="49" ry="53" fill="url(#belly)"/>
+            <!-- feet -->
+            <ellipse cx="112" cy="319" rx="43" ry="20" fill="#9c83dc"/>
+            <ellipse cx="225" cy="319" rx="43" ry="20" fill="#9c83dc"/>
+            <!-- head -->
+            <path d="M77 155 Q68 70 170 67 Q272 70 263 155 Q269 245 170 253 Q71 245 77 155Z" fill="url(#fur)" stroke="#7558b9" stroke-width="5"/>
+            <!-- horns -->
+            <path d="M112 86 Q88 28 132 58 L143 83 M228 86 Q252 28 208 58 L197 83" fill="#e9c3f2" stroke="#8065bd" stroke-width="4"/>
+            <!-- fluff -->
+            <path d="M130 75 Q118 39 146 58 Q160 26 174 57 Q196 30 202 72" fill="#b9a0ef" stroke="#8065bd" stroke-width="3"/>
+            <!-- eyes -->
+            <ellipse cx="132" cy="158" rx="26" ry="34" fill="white"/>
+            <ellipse cx="208" cy="158" rx="26" ry="34" fill="white"/>
+            <ellipse cx="136" cy="163" rx="16" ry="23" fill="#55b96a"/>
+            <ellipse cx="204" cy="163" rx="16" ry="23" fill="#55b96a"/>
+            <ellipse cx="138" cy="166" rx="9" ry="16" fill="#253b35"/>
+            <ellipse cx="202" cy="166" rx="9" ry="16" fill="#253b35"/>
+            <circle cx="130" cy="151" r="8" fill="white"/>
+            <circle cx="196" cy="151" r="8" fill="white"/>
+            <!-- muzzle -->
+            <ellipse cx="170" cy="203" rx="39" ry="27" fill="#e8c9f2"/>
+            <ellipse cx="170" cy="190" rx="8" ry="6" fill="#624b8c"/>
+            <path d="M153 209 Q170 228 188 209" fill="none" stroke="#8c507e" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="103" cy="195" r="12" fill="#ed9dca" opacity=".7"/>
+            <circle cx="237" cy="195" r="12" fill="#ed9dca" opacity=".7"/>
+            <!-- scarf -->
+            <path d="M108 242 Q170 265 232 242 L224 263 Q170 288 116 263Z" fill="#7d55c3"/>
+            <path d="M214 254 L245 295 L214 285Z" fill="#936dd7"/>
+            <path d="M170 248 L180 264 L198 266 L185 280 L188 298 L170 288 L153 298 L156 280 L143 266 L161 264Z" fill="#ffe18a" stroke="#d49b3d" stroke-width="3"/>
+          </svg>
+        </div>
+        <div class="hero-side">
+          <div class="speech" id="speech">
+            Good morning, Year 1B! Let's explore a magical world together!
+            <small>Zima is ready for an adventure!</small>
+          </div>
+          <div class="noise-card">
+            <div class="noise-head"><span>CLASS NOISE</span><span class="noise-star">✦</span></div>
+            <div class="noise-track"><div class="noise-fill" id="noiseFill"></div></div>
+            <div class="noise-status" id="noiseStatus">Ready to listen!</div>
+            <div class="noise-number" id="noiseNumber">Start the microphone when you're ready</div>
+            <div class="sensitivity">
+              <label>Microphone sensitivity: <span id="sensitivityText">Gentle</span></label>
+              <input id="sensitivity" type="range" min="1" max="10" value="3">
+              <small style="color:#8876aa">Lower = more forgiving · Higher = notices quieter sounds</small>
+            </div>
+            <div class="noise-controls">
+              <button class="action" id="micButton" onclick="toggleMic()">Start listening</button>
+              <button class="action secondary" onclick="calibrate()">Calibrate</button>
+            </div>
+            <div class="noise-number" id="micHelp">Microphone sound is measured locally. No audio is recorded or saved.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section-title">✦ Explore the Kingdoms!</h2>
+    <div class="kingdoms" id="homeKingdoms"></div>
+    <div class="reward-strip">
+      <div class="reward-box">
+        <div class="reward-visual">★</div>
+        <div><strong>Collect stars</strong><small>Earn stars during calm classroom challenges.</small></div>
+      </div>
+      <div class="reward-box">
+        <div class="reward-visual">♧</div>
+        <div><strong>Dress up Zima</strong><small>Unlock lovely outfits and accessories.</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="dress" class="view">
+    <h1 class="section-title">Zima's Wardrobe</h1>
+    <div class="panel">
+      <p>Collect stars and choose a new look for your class friend!</p>
+      <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap">
+        <div style="width:150px">
+          <svg viewBox="0 0 340 350" style="width:100%"><use href="#zimaBody"/></svg>
+        </div>
+        <div><h2 id="wardrobeName">Zima</h2><p>Star balance: <strong id="wardrobePoints">0</strong> ★</p><p id="equippedText">Your current look is ready for adventure.</p></div>
+      </div>
+    </div>
+    <h2 class="section-title">Costumes & accessories</h2>
+    <div class="costume-grid" id="costumeGrid"></div>
+  </section>
+
+  <section id="worlds" class="view">
+    <h1 class="section-title">The Magical Kingdoms</h1>
+    <p>Every kingdom has new friends, discoveries and adventures waiting for you.</p>
+    <div class="kingdoms" id="worldKingdoms"></div>
+    <div class="panel" style="margin-top:18px">
+      <h2 id="worldTitle">Choose your next adventure!</h2>
+      <p id="worldDescription">Collect stars to open new kingdoms and meet their friendly residents.</p>
+      <div id="worldFriends" class="character-grid"></div>
+    </div>
+  </section>
+
+  <section id="rewards" class="view">
+    <h1 class="section-title">Star Rewards</h1>
+    <div class="panel">
+      <h2>Your class treasure chest</h2>
+      <p>Stars are earned by keeping the classroom sound at a comfortable level during listening challenges.</p>
+      <h1 style="color:#7955c9"><span id="rewardPoints">0</span> ★</h1>
+      <p id="rewardMessage">Every little bit of teamwork counts!</p>
+      <button class="action" onclick="showView('dress')">Visit Zima's wardrobe</button>
+    </div>
+  </section>
+
+  <section id="teacher" class="view">
+    <h1 class="section-title">Teacher Centre</h1>
+    <div class="panel">
+      <h2>Classroom settings</h2>
+      <div class="teacher-grid">
+        <div class="setting">
+          <label>Class name</label>
+          <input type="text" id="classNameInput" value="Year 1B">
+        </div>
+        <div class="setting">
+          <label>Class friend name</label>
+          <input type="text" id="friendNameInput" value="Zima">
+        </div>
+        <div class="setting">
+          <label>Microphone sensitivity</label>
+          <input type="range" id="teacherSensitivity" min="1" max="10" value="3">
+          <small>Use the gentle setting for active classrooms.</small>
+        </div>
+        <div class="setting">
+          <label>Quiet challenge length (minutes)</label>
+          <select id="challengeLength">
+            <option value="1">1 minute</option>
+            <option value="2" selected>2 minutes</option>
+            <option value="3">3 minutes</option>
+            <option value="5">5 minutes</option>
+          </select>
+        </div>
+        <div class="setting">
+          <label>Upload your own background</label>
+          <input type="file" id="backgroundUpload" accept="image/*">
+          <small>Choose a classroom-friendly picture from your device.</small>
+          <button class="action secondary" onclick="clearBackground()">Remove custom background</button>
+        </div>
+        <div class="setting">
+          <label>Points for each quiet minute</label>
+          <input type="number" id="pointsRate" min="1" max="20" value="5">
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+        <button class="action" onclick="saveSettings()">Save settings</button>
+        <button class="action secondary" onclick="resetPoints()">Reset class points</button>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:18px">
+      <h2>Microphone help</h2>
+      <p>Allow microphone access when your browser asks. Use the Calibrate button while the classroom is at its normal background noise level. Zima will then look for sustained changes above that level, rather than reacting to every little movement.</p>
+      <p><strong>Tip:</strong> Try sensitivity 2 or 3 first. Every classroom is different, so test it with the children before using it as a reward challenge.</p>
+    </div>
+  </section>
+</main>
 </div>
-<div class="teacher-section active" id="tab-overview"><h3>Class overview</h3><p id="teacherOverview">Your class adventure is ready!</p><h3>Recent rewards</h3><div id="rewardHistory">No rewards yet.</div></div>
-<div class="teacher-section" id="tab-settings"><h3>Class settings</h3>
-<div class="field"><label>Class name</label><input id="classNameInput" placeholder="Year 1B"></div>
-<div class="field"><label>Quiet quest duration</label><select id="durationInput"><option value="60">1 minute</option><option value="90">1 minute 30 seconds</option><option value="120" selected>2 minutes</option><option value="180">3 minutes</option><option value="300">5 minutes</option></select></div>
-<div class="field"><label>Points for each successful quest</label><select id="pointsInput"><option value="5">5 points</option><option value="10" selected>10 points</option><option value="15">15 points</option><option value="20">20 points</option><option value="25">25 points</option></select></div>
-<div class="field"><label>Celebration goal</label><input id="goalInput" type="number" min="10" value="100"></div>
-<button class="btn btn-purple" onclick="saveSettings()">Save settings</button></div>
-<div class="teacher-section" id="tab-rewards"><h3>Manage class rewards</h3>
-<div class="field"><label>Add or remove points</label><input id="adjustPoints" type="number" value="10"></div><button class="btn btn-purple" onclick="adjustClassPoints()">Apply points</button>
-<div class="field"><label>Give the class a collectible</label><select id="manualReward"></select></div><button class="btn btn-light" onclick="grantManualReward()">Give collectible</button>
-<div class="field"><button class="btn btn-reset" onclick="resetClassProgress()">Reset this class's progress</button></div></div>
-<div class="teacher-section" id="tab-classes"><h3>Manage classes</h3>
-<div class="field"><label>Add a class</label><input id="newClassName" placeholder="Example: Year 1A"></div><button class="btn btn-purple" onclick="addClass()">Add class</button>
-<div class="field"><label>Switch current class</label><select id="classSwitcher" onchange="switchClass(this.value)"></select></div></div>
-</div></div>
+
+<div class="modal-bg" id="kingdomModal">
+ <div class="modal">
+  <div class="modal-head"><h2 id="modalTitle">A new adventure!</h2><button class="close" onclick="closeModal()">×</button></div>
+  <p id="modalText"></p>
+  <div id="modalFriends" class="character-grid"></div>
+ </div>
+</div>
+<div id="toast"></div>
+
+<!-- reusable illustrated character -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+ <g id="zimaBody">
+  <path d="M235 260 Q320 270 295 205 Q280 175 255 205" fill="none" stroke="#8066c5" stroke-width="31" stroke-linecap="round"/>
+  <path d="M95 205 Q5 105 32 75 Q85 87 120 155Z" fill="#b69ce9" stroke="#8067bf" stroke-width="5"/>
+  <path d="M245 205 Q330 105 305 75 Q255 87 220 155Z" fill="#b69ce9" stroke="#8067bf" stroke-width="5"/>
+  <path d="M80 115 Q25 35 72 44 Q115 50 125 118 M260 115 Q315 35 268 44 Q225 50 215 118" fill="#9679d4" stroke="#7457b9" stroke-width="5"/>
+  <ellipse cx="170" cy="260" rx="91" ry="77" fill="#9680d6" stroke="#7558b9" stroke-width="5"/>
+  <ellipse cx="170" cy="276" rx="49" ry="53" fill="#e3d5fa"/>
+  <path d="M77 155 Q68 70 170 67 Q272 70 263 155 Q269 245 170 253 Q71 245 77 155Z" fill="#a9c9f5" stroke="#7558b9" stroke-width="5"/>
+  <path d="M112 86 Q88 28 132 58 L143 83 M228 86 Q252 28 208 58 L197 83" fill="#e9c3f2" stroke="#8065bd" stroke-width="4"/>
+  <path d="M130 75 Q118 39 146 58 Q160 26 174 57 Q196 30 202 72" fill="#b9a0ef"/>
+  <ellipse cx="132" cy="158" rx="26" ry="34" fill="white"/><ellipse cx="208" cy="158" rx="26" ry="34" fill="white"/>
+  <ellipse cx="136" cy="163" rx="16" ry="23" fill="#55b96a"/><ellipse cx="204" cy="163" rx="16" ry="23" fill="#55b96a"/>
+  <ellipse cx="138" cy="166" rx="9" ry="16" fill="#253b35"/><ellipse cx="202" cy="166" rx="9" ry="16" fill="#253b35"/>
+  <circle cx="130" cy="151" r="8" fill="white"/><circle cx="196" cy="151" r="8" fill="white"/>
+  <ellipse cx="170" cy="203" rx="39" ry="27" fill="#e8c9f2"/>
+  <ellipse cx="170" cy="190" rx="8" ry="6" fill="#624b8c"/>
+  <path d="M153 209 Q170 228 188 209" fill="none" stroke="#8c507e" stroke-width="5" stroke-linecap="round"/>
+  <path d="M108 242 Q170 265 232 242 L224 263 Q170 288 116 263Z" fill="#7d55c3"/>
+  <path d="M170 248 L180 264 L198 266 L185 280 L188 298 L170 288 L153 298 L156 280 L143 266 L161 264Z" fill="#ffe18a" stroke="#d49b3d" stroke-width="3"/>
+ </g>
+</defs>
+</svg>
 
 <script>
-const characters=[
-{name:"Pip the Baby Dragon",emoji:"🐉"},{name:"Boba the Sparkle Dumpling",emoji:"🍡"},{name:"Glim the Crystal Axolotl",emoji:"🦎"},{name:"Mochi the Moon Bunny",emoji:"🐰"},
-{name:"Sprout the Garden Sprite",emoji:"🌱"},{name:"Nova the Star Fox",emoji:"🦊"},{name:"Pebble the Pocket Golem",emoji:"🪨"},{name:"Lumi the Cloud Kitten",emoji:"🐱"},
-{name:"Waffle the Cozy Bear",emoji:"🧸"},{name:"Dewdrop the Fairy Frog",emoji:"🐸"},{name:"Comet the Space Pup",emoji:"🐶"},{name:"Poppy the Petal Deer",emoji:"🦌"},
-{name:"Fizz the Jellyfish",emoji:"🪼"},{name:"Button the Mushroom Pal",emoji:"🍄"},{name:"Twinkle the Tiny Unicorn",emoji:"🦄"},{name:"Sunny the Honey Bee",emoji:"🐝"}
+const kingdoms = [
+ {id:0,name:"Candy Kingdom",cost:0,description:"A sweet, sparkling land full of colourful towers and friendly candy creatures.",friends:[["Pip","A cheerful little candy fox."],["Mallow","A soft and sleepy marshmallow friend."]],art:"castle"},
+ {id:1,name:"Enchanted Forest",cost:50,description:"Explore giant trees, hidden homes, glowing flowers and woodland friends.",friends:[["Fern","A brave little forest bunny."],["Moss","A gentle tree-dwelling creature."]],art:"tree"},
+ {id:2,name:"Sky Islands",cost:120,description:"Float among the clouds, visit sky castles and meet the flying island friends.",friends:[["Nimbus","A playful cloud creature."],["Pipwing","A tiny adventurous sky bird."]],art:"island"},
+ {id:3,name:"Crystal Cave",cost:200,description:"Discover glittering caves, magical crystals and glowing underground friends.",friends:[["Glimmer","A bright crystal-loving creature."],["Pebble","A tiny cave explorer."]],art:"crystal"}
 ];
-const worlds=[
-{name:"Blockcraft Valley",emoji:"🏡",unlock:0,description:"Your adventure begins here"},
-{name:"Galaxy Outpost",emoji:"🚀",unlock:100,description:"Explore the stars"},
-{name:"Squishy Snackland",emoji:"🍡",unlock:250,description:"A world of sweet surprises"},
-{name:"Rainbow Reef",emoji:"🐠",unlock:500,description:"Discover an underwater kingdom"},
-{name:"Cosmic Academy",emoji:"🔮",unlock:1000,description:"The ultimate magical world"}
+const costumes = [
+ {id:"hat",name:"Starry Wizard Hat",type:"hat",cost:20,art:"wizard"},
+ {id:"glasses",name:"Round Glasses",type:"glasses",cost:15,art:"glasses"},
+ {id:"bow",name:"Purple Bow",type:"bow",cost:15,art:"bow"},
+ {id:"scarf",name:"Explorer Scarf",type:"scarf",cost:25,art:"scarf"},
+ {id:"crown",name:"Little Crown",type:"crown",cost:40,art:"crown"},
+ {id:"backpack",name:"Adventure Backpack",type:"backpack",cost:30,art:"bag"},
+ {id:"wings",name:"Sparkle Wings",type:"wings",cost:50,art:"wings"},
+ {id:"sleep",name:"Cosy Pyjamas",type:"sleep",cost:35,art:"pjs"}
 ];
-const defaultClass=()=>({name:"Year 1B",points:0,found:[],history:[],settings:{duration:120,points:10,goal:100,sensitivity:5}});
-let database;
-try{database=JSON.parse(localStorage.getItem("mbw_v2")||"null")}catch(e){database=null}
-if(!database||!Array.isArray(database.classes)||!database.classes.length)database={current:0,classes:[defaultClass()]};
-database.current=Math.min(Math.max(0,Number(database.current)||0),database.classes.length-1);
-let currentClass=database.classes[database.current];
-currentClass.settings={...defaultClass().settings,...(currentClass.settings||{})};
-currentClass.found=Array.isArray(currentClass.found)?currentClass.found:[];
-currentClass.history=Array.isArray(currentClass.history)?currentClass.history:[];
-let audioContext=null,analyser=null,microphone=null,audioData=null,animationFrame=null;
-let running=false,remaining=currentClass.settings.duration,lastTick=0,soundLevel=0;
-
-function saveDatabase(){localStorage.setItem("mbw_v2",JSON.stringify(database))}
-function saveCurrentClass(){database.classes[database.current]=currentClass;saveDatabase()}
-function formatTime(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
-function updateDisplay(){
-document.getElementById("headerClassName").textContent=currentClass.name+" Adventure";
-document.getElementById("pointsDisplay").textContent=currentClass.points;
-document.getElementById("friendsDisplay").textContent=currentClass.found.length+" / 16";
-document.getElementById("worldsDisplay").textContent=worlds.filter(w=>currentClass.points>=w.unlock).length+" / 5";
-const goal=Math.max(1,currentClass.settings.goal),progress=currentClass.points%goal;
-document.getElementById("progressFill").style.width=Math.min(100,progress/goal*100)+"%";
-document.getElementById("progressText").textContent=currentClass.points+" points collected";
-document.getElementById("goalText").textContent="Goal: "+goal;
-document.getElementById("timerDisplay").textContent=formatTime(Math.ceil(remaining));
-document.getElementById("sensitivity").value=currentClass.settings.sensitivity;
-document.getElementById("sensitivityValue").textContent=currentClass.settings.sensitivity;
-renderWorlds();renderCollection();
+let state={points:0,className:"Year 1B",friendName:"Zima",sensitivity:3,challenge:2,rate:5,owned:[],equipped:[],unlocked:[0],background:null};
+let audioContext=null,analyser=null,micStream=null,raf=null;
+let listening=false,baseline=0,noiseAverage=0,noiseHistory=[],quietSeconds=0,lastFrame=0,lastReward=0,calibrationSamples=[];
+const $=id=>document.getElementById(id);
+function loadState(){
+ try{const saved=JSON.parse(localStorage.getItem("mbw_zima_v1")||"null");if(saved)state={...state,...saved};}catch(e){}
 }
-function renderWorlds(){
-const container=document.getElementById("worldGrid");container.innerHTML="";
-worlds.forEach(w=>{const unlocked=currentClass.points>=w.unlock;const item=document.createElement("div");item.className="world"+(unlocked?"":" locked");item.innerHTML=`<div class="world-art">${unlocked?w.emoji:"🔒"}</div><h4>${w.name}</h4><p>${unlocked?w.description:"Unlock at "+w.unlock+" points"}</p>`;container.appendChild(item)});
+function saveState(){localStorage.setItem("mbw_zima_v1",JSON.stringify(state));}
+function toast(message){const el=$("toast");el.textContent=message;el.style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.style.display="none",2500);}
+function showView(id){
+ document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));
+ document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.view===id));
+ if(id==="dress")renderCostumes();
+ if(id==="worlds")renderWorlds();
+ if(id==="teacher")syncSettings();
+ window.scrollTo({top:0,behavior:"smooth"});
 }
-function renderCollection(){
-const container=document.getElementById("collectionGrid");container.innerHTML="";
-characters.forEach((c,i)=>{const found=currentClass.found.includes(i);const item=document.createElement("div");item.className="collectible"+(found?"":" not-found");item.innerHTML=`<div class="character">${found?c.emoji:"❔"}</div><div class="character-name">${found?c.name.split(" ")[0]:"Mystery friend"}</div>`;container.appendChild(item)});
+document.querySelectorAll(".nav").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
+function updatePoints(){
+ ["pointsTop","wardrobePoints","rewardPoints"].forEach(id=>$(id).textContent=state.points);
+ $("classNameSide").textContent=state.className;
+ $("zimaNameTop").textContent=state.friendName;
+ $("wardrobeName").textContent=state.friendName;
+ $("friendNameInput").value=state.friendName;
+ $("classNameInput").value=state.className;
 }
-function setStatus(title,description,emoji="🐉"){
-document.getElementById("soundStatus").textContent=title;
-document.getElementById("soundDescription").textContent=description;
-document.getElementById("soundOrb").textContent=emoji;
+function renderKingdoms(target){
+ $(target).innerHTML=kingdoms.map(k=>{
+ const unlocked=state.unlocked.includes(k.id);
+ const art={castle:"♜",tree:"♧",island:"☁",crystal:"◆"}[k.art];
+ return `<div class="kingdom ${unlocked?"":"locked"}">
+ <div class="king-art"><span>${art}</span></div>
+ <h3>${k.name}</h3><p>${unlocked?"Ready to explore!":"Unlock at "+k.cost+" stars"}</p>
+ <button class="action ${unlocked?"green":"secondary"}" onclick="openKingdom(${k.id})">${unlocked?"Explore →":"Unlock"}</button>
+ </div>`;
+ }).join("");
 }
-async function startQuest(){
-if(running)return;
-try{
-if(!navigator.mediaDevices?.getUserMedia)throw new Error("Microphone access needs a secure HTTPS website.");
-if(!audioContext){
-const stream=await navigator.mediaDevices.getUserMedia({audio:true});
-microphone=stream;
-audioContext=new(window.AudioContext||window.webkitAudioContext)();
-analyser=audioContext.createAnalyser();analyser.fftSize=512;
-audioContext.createMediaStreamSource(stream).connect(analyser);
-audioData=new Uint8Array(analyser.fftSize);
+function renderWorlds(){renderKingdoms("worldKingdoms");}
+function openKingdom(id){
+ const k=kingdoms[id];
+ if(!state.unlocked.includes(id)){
+  if(state.points<k.cost){toast("You need "+(k.cost-state.points)+" more stars!");return;}
+  state.points-=k.cost;state.unlocked.push(id);saveState();updatePoints();renderKingdoms("homeKingdoms");renderWorlds();
+ }
+ $("worldTitle").textContent=k.name;
+ $("worldDescription").textContent=k.description;
+ $("worldFriends").innerHTML=k.friends.map((f,i)=>`<div class="character-card"><div style="font-size:52px">${i===0?"✿":"❀"}</div><strong>${f[0]}</strong><p>${f[1]}</p></div>`).join("");
+ $("modalTitle").textContent="Welcome to "+k.name+"!";
+ $("modalText").textContent=k.description+" Meet your new friends!";
+ $("modalFriends").innerHTML=k.friends.map((f,i)=>`<div class="character-card"><div style="font-size:55px">${i===0?"✿":"❀"}</div><strong>${f[0]}</strong><p>${f[1]}</p></div>`).join("");
+ $("kingdomModal").classList.add("show");
+ saveState();
 }
-if(audioContext.state==="suspended")await audioContext.resume();
-running=true;lastTick=performance.now();
-document.getElementById("soundOrb").classList.add("listening");
-setStatus("The portal is listening!","Let's keep our classroom calm.","✨");
-document.getElementById("startButton").textContent="Quest running";
-animationFrame=requestAnimationFrame(measureSound);
-}catch(error){
-setStatus("Microphone needed","Please allow microphone access in your browser settings.","🎤");
-document.getElementById("portalMessage").textContent=error.message||"Please allow microphone access and try again.";
+function closeModal(){$("kingdomModal").classList.remove("show");}
+function renderCostumes(){
+ $("costumeGrid").innerHTML=costumes.map(c=>{
+ const owned=state.owned.includes(c.id),equipped=state.equipped.includes(c.id);
+ return `<div class="costume"><span class="item-art">${c.art==="wizard"?"♜":c.art==="glasses"?"◉":c.art==="bow"?"🎀":c.art==="scarf"?"〰":c.art==="crown"?"♛":c.art==="bag"?"▣":c.art==="wings"?"✧":"☾"}</span>
+ <h3>${c.name}</h3><p>${c.cost} stars</p>
+ <button class="action ${equipped?"green":"secondary"}" onclick="buyOrWear('${c.id}')">${equipped?"Wearing":owned?"Wear":"Unlock"}</button></div>`;
+ }).join("");
 }
+function buyOrWear(id){
+ const c=costumes.find(x=>x.id===id);
+ if(!state.owned.includes(id)){
+  if(state.points<c.cost){toast("You need more stars for this!");return;}
+  state.points-=c.cost;state.owned.push(id);toast(c.name+" unlocked!");
+ }
+ if(state.equipped.includes(id))state.equipped=state.equipped.filter(x=>x!==id);
+ else state.equipped.push(id);
+ saveState();updatePoints();renderCostumes();
+ $("equippedText").textContent=state.equipped.length? "Zima is wearing: "+state.equipped.map(x=>costumes.find(c=>c.id===x).name).join(", "):"Zima's original look is back!";
 }
-function measureSound(timestamp){
-if(!running)return;
-analyser.getByteTimeDomainData(audioData);let sum=0;
-for(let i=0;i<audioData.length;i++){const v=(audioData[i]-128)/128;sum+=v*v}
-soundLevel=Math.min(100,Math.round(Math.sqrt(sum/audioData.length)*500));
-document.getElementById("meterFill").style.width=soundLevel+"%";
-const threshold=2+currentClass.settings.sensitivity*1.5;
-const elapsed=Math.min(1,(timestamp-lastTick)/1000);lastTick=timestamp;
-if(soundLevel<=threshold){
-remaining=Math.max(0,remaining-elapsed);
-setStatus("Beautifully quiet!","Keep going... you're doing brilliantly.","🌟");
-}else{
-remaining=currentClass.settings.duration;
-setStatus("A little too noisy!","Let's try again together.","🤫");
-}
-document.getElementById("timerDisplay").textContent=formatTime(Math.ceil(remaining));
-if(remaining<=0){finishQuest();return}
-animationFrame=requestAnimationFrame(measureSound);
-}
-function pauseQuest(){
-running=false;if(animationFrame)cancelAnimationFrame(animationFrame);
-document.getElementById("soundOrb").classList.remove("listening");
-document.getElementById("startButton").textContent="Continue quest ✨";
-setStatus("Quest paused","Take a little break.","⏸️");
-}
-function resetQuest(){
-pauseQuest();remaining=currentClass.settings.duration;
-document.getElementById("meterFill").style.width="0%";
-updateDisplay();setStatus("The portal is sleeping","Press start when everyone is ready!","🐉");
-}
-function finishQuest(){
-running=false;if(animationFrame)cancelAnimationFrame(animationFrame);
-const earned=currentClass.settings.points;currentClass.points+=earned;
-const available=characters.map((c,i)=>i).filter(i=>!currentClass.found.includes(i));
-let rewardMessage="Amazing teamwork!";
-if(available.length){const chosen=available[Math.floor(Math.random()*available.length)];currentClass.found.push(chosen);rewardMessage="You discovered "+characters[chosen].name+" "+characters[chosen].emoji+"!"}
-currentClass.history.unshift({date:new Date().toLocaleString(),points:earned,reward:rewardMessage});
-currentClass.history=currentClass.history.slice(0,30);
-saveCurrentClass();remaining=currentClass.settings.duration;updateDisplay();
-document.getElementById("soundOrb").classList.remove("listening");
-document.getElementById("startButton").textContent="Start another quest ✨";
-setStatus("QUEST COMPLETE!","You earned "+earned+" points!","🎉");
-document.getElementById("portalMessage").textContent=rewardMessage;
-document.getElementById("encouragement").textContent=rewardMessage;
-}
-function changeSensitivity(value){currentClass.settings.sensitivity=Number(value);document.getElementById("sensitivityValue").textContent=value;saveCurrentClass()}
-function openTeacher(){document.getElementById("teacherModal").classList.add("open");loadTeacherCentre()}
-function closeTeacher(){document.getElementById("teacherModal").classList.remove("open")}
-function showTeacherTab(tab,button){
-document.querySelectorAll(".teacher-section").forEach(s=>s.classList.remove("active"));
-document.querySelectorAll(".teacher-tab").forEach(b=>b.classList.remove("active"));
-document.getElementById("tab-"+tab).classList.add("active");button.classList.add("active");
-}
-function loadTeacherCentre(){
-document.getElementById("classNameInput").value=currentClass.name;
-document.getElementById("durationInput").value=currentClass.settings.duration;
-document.getElementById("pointsInput").value=currentClass.settings.points;
-document.getElementById("goalInput").value=currentClass.settings.goal;
-document.getElementById("teacherOverview").textContent=currentClass.name+" has "+currentClass.points+" points and has discovered "+currentClass.found.length+" magical friends.";
-document.getElementById("rewardHistory").innerHTML=currentClass.history.length?currentClass.history.map(e=>`<div class="notice"><strong>${e.points} points</strong> · ${e.date}<br>${e.reward}</div>`).join(""):"No rewards yet.";
-const reward=document.getElementById("manualReward");reward.innerHTML="";
-characters.forEach((c,i)=>{const o=document.createElement("option");o.value=i;o.textContent=c.emoji+" "+c.name;reward.appendChild(o)});
-const switcher=document.getElementById("classSwitcher");switcher.innerHTML="";
-database.classes.forEach((c,i)=>{const o=document.createElement("option");o.value=i;o.textContent=c.name;switcher.appendChild(o)});
-switcher.value=database.current;
+function syncSettings(){
+ $("classNameInput").value=state.className;
+ $("friendNameInput").value=state.friendName;
+ $("teacherSensitivity").value=state.sensitivity;
+ $("sensitivity").value=state.sensitivity;
+ $("challengeLength").value=state.challenge;
+ $("pointsRate").value=state.rate;
 }
 function saveSettings(){
-currentClass.name=document.getElementById("classNameInput").value.trim()||"My Class";
-currentClass.settings.duration=Number(document.getElementById("durationInput").value);
-currentClass.settings.points=Number(document.getElementById("pointsInput").value);
-currentClass.settings.goal=Math.max(10,Number(document.getElementById("goalInput").value)||100);
-remaining=currentClass.settings.duration;saveCurrentClass();updateDisplay();loadTeacherCentre();alert("Class settings saved!");
+ state.className=$("classNameInput").value.trim()||"Our Class";
+ state.friendName=$("friendNameInput").value.trim()||"Zima";
+ state.sensitivity=Number($("teacherSensitivity").value);
+ state.challenge=Number($("challengeLength").value);
+ state.rate=Math.max(1,Math.min(20,Number($("pointsRate").value)||5));
+ $("sensitivity").value=state.sensitivity;
+ saveState();updatePoints();updateSensitivityText();toast("Your classroom settings are saved!");
 }
-function adjustClassPoints(){
-const amount=Number(document.getElementById("adjustPoints").value);if(!Number.isFinite(amount))return;
-currentClass.points=Math.max(0,currentClass.points+amount);
-currentClass.history.unshift({date:new Date().toLocaleString(),points:amount,reward:"Teacher adjusted class points"});
-saveCurrentClass();updateDisplay();loadTeacherCentre();
+function resetPoints(){
+ if(!confirm("Reset all class stars and unlocked kingdoms?"))return;
+ state.points=0;state.owned=[];state.equipped=[];state.unlocked=[0];
+ saveState();updatePoints();renderKingdoms("homeKingdoms");renderWorlds();renderCostumes();toast("Class stars have been reset.");
 }
-function grantManualReward(){
-const index=Number(document.getElementById("manualReward").value);
-if(!currentClass.found.includes(index)){
-currentClass.found.push(index);
-currentClass.history.unshift({date:new Date().toLocaleString(),points:0,reward:"Teacher awarded "+characters[index].name});
-saveCurrentClass();updateDisplay();loadTeacherCentre();alert("Collectible awarded!");
-}else alert("This friend has already been discovered!");
+function updateSensitivityText(){
+ const names=["Very gentle","Gentle","Gentle","Balanced","Balanced","Balanced","More sensitive","More sensitive","Sensitive","Very sensitive"];
+ $("sensitivityText").textContent=names[state.sensitivity-1];
 }
-function resetClassProgress(){
-if(!confirm("Reset this class's points, friends and reward history?"))return;
-currentClass.points=0;currentClass.found=[];currentClass.history=[];
-saveCurrentClass();resetQuest();updateDisplay();loadTeacherCentre();
+$("sensitivity").addEventListener("input",e=>{
+ state.sensitivity=Number(e.target.value);
+ $("teacherSensitivity").value=state.sensitivity;
+ updateSensitivityText();saveState();
+});
+$("teacherSensitivity").addEventListener("input",e=>{
+ state.sensitivity=Number(e.target.value);
+ $("sensitivity").value=state.sensitivity;
+ updateSensitivityText();saveState();
+});
+async function toggleMic(){
+ if(listening){stopMic();return;}
+ try{
+  micStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:false}});
+  audioContext=new (window.AudioContext||window.webkitAudioContext)();
+  const source=audioContext.createMediaStreamSource(micStream);
+  analyser=audioContext.createAnalyser();analyser.fftSize=2048;
+  source.connect(analyser);
+  listening=true;lastFrame=performance.now();noiseHistory=[];quietSeconds=0;
+  $("micButton").textContent="Stop listening";
+  $("micHelp").textContent="Listening! Try to keep the classroom comfortably calm.";
+  $("speech").innerHTML="I'm listening! Let's see how calmly we can work together!<small>Zima is cheering you on!</small>";
+  raf=requestAnimationFrame(readNoise);
+ }catch(err){
+  $("micHelp").textContent="Microphone access wasn't available. Check Safari's microphone permission and try again.";
+  toast("Please allow microphone access in Safari settings.");
+ }
 }
-function openClassMenu(){openTeacher();showTeacherTab("classes",document.querySelectorAll(".teacher-tab")[3])}
-function addClass(){
-const name=document.getElementById("newClassName").value.trim();if(!name){alert("Please enter a class name.");return}
-database.classes.push({...defaultClass(),name});database.current=database.classes.length-1;
-currentClass=database.classes[database.current];saveDatabase();resetQuest();updateDisplay();loadTeacherCentre();document.getElementById("newClassName").value="";
+function stopMic(){
+ listening=false;
+ if(raf)cancelAnimationFrame(raf);
+ if(micStream)micStream.getTracks().forEach(t=>t.stop());
+ if(audioContext)audioContext.close();
+ micStream=null;audioContext=null;analyser=null;
+ $("micButton").textContent="Start listening";
+ $("noiseStatus").textContent="Paused";
+ $("noiseNumber").textContent="Microphone is off";
+ $("speech").innerHTML="Thanks for helping, adventurers!<small>We can start another challenge whenever you're ready.</small>";
 }
-function switchClass(value){
-pauseQuest();database.current=Number(value);currentClass=database.classes[database.current];
-remaining=currentClass.settings.duration;saveDatabase();updateDisplay();loadTeacherCentre();
+function calibrate(){
+ if(!listening){toast("Start listening first, then calibrate.");return;}
+ calibrationSamples=[];
+ $("noiseStatus").textContent="Calibrating...";
+ $("noiseNumber").textContent="Measuring normal classroom background sound...";
+ setTimeout(()=>{
+  if(!calibrationSamples.length)return;
+  calibrationSamples.sort((a,b)=>a-b);
+  baseline=calibrationSamples[Math.floor(calibrationSamples.length*.6)];
+  toast("Calibration complete! Zima is ready.");
+ },5000);
 }
-document.addEventListener("visibilitychange",()=>{if(document.hidden&&running)pauseQuest()});
-window.addEventListener("beforeunload",()=>{if(microphone)microphone.getTracks().forEach(track=>track.stop())});
-updateDisplay();loadTeacherCentre();
+function readNoise(){
+ if(!listening||!analyser)return;
+ const data=new Uint8Array(analyser.fftSize);
+ analyser.getByteTimeDomainData(data);
+ let sum=0;
+ for(let i=0;i<data.length;i++){const v=(data[i]-128)/128;sum+=v*v;}
+ const rms=Math.sqrt(sum/data.length);
+ const raw=Math.min(100,Math.max(0,rms*420));
+ noiseAverage=noiseAverage*.88+raw*.12;
+ noiseHistory.push(noiseAverage);
+ if(noiseHistory.length>18)noiseHistory.shift();
+ if(calibrationSamples.length<100)calibrationSamples.push(raw);
+ const now=performance.now();
+ const dt=Math.min(.1,(now-lastFrame)/1000||0);lastFrame=now;
+ const sens=state.sensitivity;
+ // A forgiving, adaptive threshold. Short bursts are averaged rather than treated as sustained noise.
+ const threshold= Math.max(7,baseline+ 9 + (10-sens)*2.2);
+ const sustained=noiseHistory.length>=10?noiseHistory.reduce((a,b)=>a+b,0)/noiseHistory.length:noiseAverage;
+ const level=Math.min(100,Math.max(0,(sustained/Math.max(threshold*2,20))*100));
+ $("noiseFill").style.width=level+"%";
+ $("noiseNumber").textContent="Sound level: "+Math.round(sustained)+" · Listening for sustained noise";
+ if(sustained<threshold){
+  quietSeconds+=dt;
+  $("noiseFill").style.background="linear-gradient(90deg,#83d65e,#b5e66c)";
+  $("noiseStatus").textContent="Just right!";
+  $("speech").innerHTML="You're doing brilliantly! Keep working together!<small>Zima is collecting stars with you.</small>";
+  if(quietSeconds>=30 && now-lastReward>29000){
+   const earned=state.rate;
+   state.points+=earned;lastReward=now;saveState();updatePoints();
+   toast("Amazing teamwork! +"+earned+" stars!");
+  }
+ }else if(sustained<threshold*1.65){
+  $("noiseFill").style.background="linear-gradient(90deg,#f6d56d,#f5a95f)";
+  $("noiseStatus").textContent="A little louder";
+  $("speech").innerHTML="We're getting a little louder. Can we find our calm voices again?<small>You've got this!</small>";
+ }else{
+  $("noiseFill").style.background="linear-gradient(90deg,#f4a18d,#ed718c)";
+  $("noiseStatus").textContent="Let's try a calmer sound";
+  $("speech").innerHTML="Oops! It's getting noisy. Let's take a breath and try again together!<small>No worries. We can start fresh.</small>";
+ }
+ raf=requestAnimationFrame(readNoise);
+}
+$("backgroundUpload").addEventListener("change",e=>{
+ const file=e.target.files[0];if(!file)return;
+ if(!file.type.startsWith("image/")){toast("Please choose an image.");return;}
+ const reader=new FileReader();
+ reader.onload=()=>{
+  state.background=reader.result;
+  document.body.style.backgroundImage=`url("${reader.result}")`;
+  document.body.classList.add("custom-bg");
+  saveState();toast("Your new background is ready!");
+ };
+ reader.readAsDataURL(file);
+});
+function clearBackground(){
+ state.background=null;document.body.style.backgroundImage="";
+ document.body.classList.remove("custom-bg");
+ $("backgroundUpload").value="";saveState();toast("Original magical background restored.");
+}
+function restoreBackground(){
+ if(state.background){
+  document.body.style.backgroundImage=`url("${state.background}")`;
+  document.body.classList.add("custom-bg");
+ }
+}
+loadState();
+updatePoints();
+updateSensitivityText();
+renderKingdoms("homeKingdoms");
+renderWorlds();
+renderCostumes();
+syncSettings();
+restoreBackground();
 </script>
 </body>
 </html>
-
