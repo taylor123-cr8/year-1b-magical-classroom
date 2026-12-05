@@ -1,781 +1,309 @@
 
-
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-
 <meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Year 1B Magical Classroom</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magical Block Worlds | Year 1B</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=DM+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-
-* { box-sizing: border-box; }
-
-body {
-
-  margin: 0;
-
-  font-family: 'Trebuchet MS', Arial, sans-serif;
-
-  background: linear-gradient(135deg,#fce4f3,#e9ddff,#dff3ff);
-
-  color: #72547e;
-
-  text-align: center;
-
-  min-height: 100vh;
-
-  padding: 22px;
-
-}
-
-header { padding: 15px; }
-
-h1 {
-
-  font-size: clamp(32px,5vw,58px);
-
-  margin: 5px;
-
-}
-
-.subtitle { font-size: 20px; }
-
-main {
-
-  max-width: 1050px;
-
-  margin: auto;
-
-}
-
-.panel {
-
-  background: rgba(255,255,255,.88);
-
-  border: 3px solid white;
-
-  border-radius: 25px;
-
-  padding: 25px;
-
-  margin: 20px auto;
-
-  box-shadow: 0 8px 25px #9877a322;
-
-}
-
-h2 { font-size: 27px; }
-
-.status {
-
-  font-size: clamp(25px,4vw,40px);
-
-  font-weight: bold;
-
-  margin: 15px;
-
-}
-
-#meter {
-
-  height: 30px;
-
-  background: #eadff0;
-
-  border-radius: 30px;
-
-  overflow: hidden;
-
-  margin: 20px 0;
-
-}
-
-#bar {
-
-  height: 100%;
-
-  width: 0%;
-
-  background: #78cba7;
-
-  transition: width .1s;
-
-}
-
-#timer {
-
-  font-size: clamp(45px,8vw,75px);
-
-  font-weight: bold;
-
-  margin: 15px;
-
-}
-
-button {
-
-  border: 0;
-
-  border-radius: 18px;
-
-  padding: 17px 27px;
-
-  margin: 7px;
-
-  font-size: 19px;
-
-  font-weight: bold;
-
-  color: white;
-
-  background: #ae83c9;
-
-  cursor: pointer;
-
-}
-
-button:active { transform: scale(.97); }
-
-button:disabled { opacity: .5; }
-
-.start { background: #76b994; }
-
-.pause { background: #a68bc5; }
-
-.reset { background: #d68da9; }
-
-#message {
-
-  font-size: 19px;
-
-  min-height: 30px;
-
-}
-
-#collection {
-
-  display: grid;
-
-  grid-template-columns: repeat(auto-fit,minmax(125px,1fr));
-
-  gap: 14px;
-
-}
-
-.character {
-
-  background: #fff0fa;
-
-  border-radius: 20px;
-
-  padding: 15px 5px;
-
-  border: 2px solid #f1d7ed;
-
-}
-
-.character .emoji { font-size: 48px; }
-
-.character .name { font-weight: bold; }
-
-#surprise {
-
-  display: none;
-
-  position: fixed;
-
-  inset: 0;
-
-  z-index: 10;
-
-  background: #8f72a9eF;
-
-  color: white;
-
-  align-items: center;
-
-  justify-content: center;
-
-  padding: 20px;
-
-}
-
-.surprise-box {
-
-  background: #fff4fb;
-
-  color: #795985;
-
-  border-radius: 30px;
-
-  padding: 35px;
-
-  width: min(500px,100%);
-
-  animation: pop .5s;
-
-}
-
-#surpriseEmoji { font-size: 110px; }
-
-@keyframes pop {
-
-  from { transform: scale(.3); opacity: 0; }
-
-  to { transform: scale(1); opacity: 1; }
-
-}
-
-input { accent-color: #a77ac0; }
-
-footer { padding: 20px; font-size: 14px; }
-
-@media(max-width:600px) {
-
-  body { padding: 8px; }
-
-  .panel { padding: 15px; }
-
-}
-
+:root{--ink:#34334a;--muted:#85849a;--purple:#8878d9;--cream:#fbf9f4;--line:#eeebf3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}
+header{display:flex;align-items:center;justify-content:space-between;padding:17px 5%;background:white;border-bottom:1px solid var(--line);gap:12px}
+.brand{display:flex;align-items:center;gap:12px}.brand-icon{width:45px;height:45px;display:grid;place-items:center;background:#eee9ff;border-radius:15px;font-size:25px}
+.brand h1{font:900 19px Nunito;margin:0}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}
+.header-actions{display:flex;gap:8px}
+.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:800;font-size:13px}
+.btn-purple,.btn-start{background:var(--purple);color:white}.btn-light{background:#f2effb;color:#665a9d}.btn-pause{background:#eeeaf8;color:#665a9d}.btn-reset{background:#f8edf2;color:#a15f80}
+main{max-width:1120px;margin:auto;padding:30px 22px 60px}
+.welcome{padding:30px;border-radius:24px;background:linear-gradient(120deg,#eeeaff,#fceaf4 55%,#e9f4ff);margin-bottom:22px;position:relative;overflow:hidden}
+.welcome h2{font:900 clamp(25px,4vw,36px) Nunito;margin:0 0 7px}.welcome p{color:#706d89;margin:0;font-size:14px}
+.welcome-decoration{position:absolute;right:35px;top:15px;font-size:70px;opacity:.75}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
+.stat,.panel{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px rgba(65,55,100,.07)}
+.stat{padding:18px}.stat-label{color:var(--muted);font-size:12px;font-weight:700}.stat-number{font:900 27px Nunito;margin-top:5px}
+.content-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:start}
+.panel{padding:23px;margin-bottom:20px}.panel h3{font:900 19px Nunito;margin:0 0 5px}.subheading{color:var(--muted);font-size:13px;margin:0 0 20px}
+.sound-portal{text-align:center;background:linear-gradient(160deg,#f5f1ff,#fff8fc)}
+.orb{width:145px;height:145px;border-radius:50%;margin:20px auto;display:grid;place-items:center;font-size:57px;background:radial-gradient(circle at 35% 30%,white,#d9cdfc 50%,#a99be7);box-shadow:0 0 0 12px rgba(180,163,235,.12),0 12px 35px rgba(130,105,190,.2);transition:transform .3s}
+.orb.listening{animation:pulse 1.5s infinite}@keyframes pulse{50%{transform:scale(1.08)}}
+.sound-status{font:800 17px Nunito;margin:10px 0 5px}.sound-description{color:var(--muted);font-size:12px;min-height:18px}
+.meter{height:13px;background:#eeeaf5;border-radius:20px;overflow:hidden;margin:20px 0 8px}.meter-fill{height:100%;width:0;background:linear-gradient(90deg,#a9d9c8,#f0d58b,#ec9fbd);border-radius:20px;transition:width .15s}
+.meter-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:10px}
+.timer{font:900 38px Nunito;margin:15px 0;color:#7565bd}
+.portal-buttons{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:17px}
+.setting-row{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;margin-top:18px}
+input[type=range]{width:100%;accent-color:var(--purple)}
+.progress-track{height:10px;background:#f0edf5;border-radius:20px;overflow:hidden;margin:12px 0}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#a9d9c8,#a9c9ec);border-radius:20px}
+.world-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.world{border:1px solid var(--line);border-radius:17px;padding:16px;background:white}
+.world-art{font-size:31px;margin-bottom:9px}.world h4{font:900 14px Nunito;margin:0 0 5px}.world p{color:var(--muted);font-size:11px;margin:0}
+.world.locked{opacity:.55;background:#f8f7fa}
+.collection-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.collectible{background:#faf8fd;border:1px solid var(--line);border-radius:15px;text-align:center;padding:12px 5px}
+.character{font-size:30px}.character-name{font-size:10px;font-weight:800;margin-top:5px}
+.collectible.not-found{filter:grayscale(1);opacity:.35}
+.notice{background:#f5f2ff;color:#7165a5;border-radius:13px;padding:13px;font-size:12px;line-height:1.5;margin-top:15px}
+.modal-backdrop{position:fixed;inset:0;background:rgba(38,32,57,.45);z-index:10;display:none;align-items:center;justify-content:center;padding:15px}
+.modal-backdrop.open{display:flex}.modal{width:min(650px,100%);max-height:88vh;overflow-y:auto;background:white;border-radius:22px;padding:24px;box-shadow:0 20px 70px rgba(0,0,0,.2)}
+.modal-header{display:flex;justify-content:space-between;align-items:center;gap:10px}.modal-header h2{font:900 22px Nunito;margin:0}
+.close-btn{border:0;background:#f2eff7;border-radius:10px;padding:8px 12px}
+.teacher-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:20px 0}
+.teacher-tab{border:0;padding:9px 13px;border-radius:10px;background:#f3f0f8;color:#71698a;font-size:12px;font-weight:800}
+.teacher-tab.active{background:#8878d9;color:white}
+.teacher-section{display:none}.teacher-section.active{display:block}
+.field{margin:15px 0}.field label{display:block;font-size:12px;font-weight:800;margin-bottom:7px}
+.field input,.field select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink)}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:15px}
+@media(max-width:750px){header{padding:13px 4%}.brand h1{font-size:16px}.header-actions .btn{padding:9px 10px;font-size:11px}main{padding:20px 13px 40px}.welcome{padding:23px}.welcome-decoration{font-size:45px;right:15px;top:20px}.content-grid{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:13px}.stat-number{font-size:22px}.panel{padding:18px}}
+@media(max-width:390px){.collection-grid{grid-template-columns:repeat(3,1fr)}}
 </style>
-
 </head>
-
 <body>
-
 <header>
-
-  <h1>✨ Magical Classroom ✨</h1>
-
-  <div class="subtitle">Welcome to Year 1B! 🦄</div>
-
+<div class="brand"><div class="brand-icon">🌙</div><div><h1>Magical Block Worlds</h1><p id="headerClassName">Year 1B Adventure</p></div></div>
+<div class="header-actions"><button class="btn btn-light" onclick="openClassMenu()">Classes</button><button class="btn btn-purple" onclick="openTeacher()">Teacher Centre</button></div>
 </header>
-
 <main>
-
-<section class="panel">
-
-  <h2>🌸 Our Classroom Noise Meter 🌸</h2>
-
-  <div class="status" id="status">Ready to begin!</div>
-
-  <div id="meter"><div id="bar"></div></div>
-
-  <p id="noiseText">Waiting for microphone...</p>
-
-  <p>Keep the classroom quiet to earn magical characters!</p>
-
-  <div id="timer">02:00</div>
-
-  <div id="message">Two minutes of quiet unlocks a surprise!</div>
-
-  <button class="start" id="startBtn" onclick="startGame()">▶ START</button>
-
-  <button class="pause" onclick="pauseGame()">Ⅱ PAUSE</button>
-
-  <button class="reset" onclick="resetGame()">↻ RESET LESSON</button>
-
+<section class="welcome"><div class="welcome-decoration">✨🏰</div><h2>Ready for a little magic?</h2><p>Work together, keep the classroom calm and discover magical new friends!</p></section>
+<section class="stats">
+<div class="stat"><div class="stat-label">⭐ Class points</div><div class="stat-number" id="pointsDisplay">0</div></div>
+<div class="stat"><div class="stat-label">🐾 Friends found</div><div class="stat-number" id="friendsDisplay">0 / 16</div></div>
+<div class="stat"><div class="stat-label">🌍 Worlds open</div><div class="stat-number" id="worldsDisplay">1 / 5</div></div>
 </section>
-
-<section class="panel">
-
-  <h2>🎚️ Noise Sensitivity</h2>
-
-  <p>Adjust how quiet the classroom needs to be.</p>
-
-  <input id="sensitivity" type="range" min="1" max="10" value="4">
-
-  <p id="sensitivityText">Sensitivity: 4</p>
-
-  <small>Start at 4 and adjust after testing your classroom.</small>
-
+<div class="content-grid"><div>
+<section class="panel sound-portal">
+<h3>🔮 The Quietness Portal</h3><p class="subheading">Can our class stay quiet long enough to earn a new friend?</p>
+<div class="orb" id="soundOrb">🐉</div><div class="sound-status" id="soundStatus">The portal is sleeping</div><div class="sound-description" id="soundDescription">Press start when everyone is ready!</div>
+<div class="meter"><div class="meter-fill" id="meterFill"></div></div><div class="meter-labels"><span>🤫 Quiet</span><span>🔊 Loud</span></div>
+<div class="timer" id="timerDisplay">02:00</div>
+<div class="portal-buttons"><button class="btn btn-start" id="startButton" onclick="startQuest()">Start quest ✨</button><button class="btn btn-pause" onclick="pauseQuest()">Pause</button><button class="btn btn-reset" onclick="resetQuest()">Reset</button></div>
+<div class="setting-row"><label for="sensitivity">Microphone sensitivity</label><span id="sensitivityValue">5</span></div>
+<input type="range" id="sensitivity" min="1" max="10" value="5" oninput="changeSensitivity(this.value)">
+<div class="notice" id="portalMessage">Your microphone measures classroom sound. It does not record or save conversations.</div>
 </section>
-
-<section class="panel">
-
-  <h2>🧚 Our Magical Collection</h2>
-
-  <p id="count">0 characters collected</p>
-
-  <div id="collection"></div>
-
-</section>
-
-</main>
-
-<div id="surprise">
-
-  <div class="surprise-box">
-
-    <h2>🎉 YOU UNLOCKED A NEW FRIEND! 🎉</h2>
-
-    <div id="surpriseEmoji"></div>
-
-    <h2 id="surpriseName"></h2>
-
-    <p>A magical new friend has joined your collection!</p>
-
-    <button onclick="closeSurprise()">YAY! 🩷</button>
-
-  </div>
-
+<section class="panel"><h3>🗺️ Explore the worlds</h3><p class="subheading">Collect points to unlock magical places.</p><div class="world-grid" id="worldGrid"></div></section>
+<section class="panel"><h3>🎒 Your magical collection</h3><p class="subheading">Every quiet quest could help you discover a new friend.</p><div class="collection-grid" id="collectionGrid"></div></section>
 </div>
+<div>
+<section class="panel"><h3>🏆 Class adventure</h3><p class="subheading">Every little step earns us something magical.</p><div class="stat-label">Progress to next celebration</div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><div class="setting-row"><strong id="progressText">0 points collected</strong><span id="goalText">Goal: 100</span></div><div class="notice" id="encouragement">Every quiet moment helps our adventure grow. You can do it!</div></section>
+<section class="panel"><h3>🌟 Today's reminder</h3><p class="subheading">Our classroom adventure rules</p><div class="notice">🤫 Use quiet voices.<br><br>🤝 Help your classmates.<br><br>💛 Try your best.<br><br>✨ Celebrate everyone's progress.</div></section>
+</div></div>
+</main>
+<footer>Made for little learners with big imaginations ✨</footer>
 
-<footer>
-
-  Made with love for Year 1B ✨
-
-</footer>
+<div class="modal-backdrop" id="teacherModal"><div class="modal">
+<div class="modal-header"><h2>⚙️ Teacher Control Centre</h2><button class="close-btn" onclick="closeTeacher()">✕</button></div>
+<div class="teacher-tabs">
+<button class="teacher-tab active" onclick="showTeacherTab('overview',this)">Overview</button>
+<button class="teacher-tab" onclick="showTeacherTab('settings',this)">Settings</button>
+<button class="teacher-tab" onclick="showTeacherTab('rewards',this)">Rewards</button>
+<button class="teacher-tab" onclick="showTeacherTab('classes',this)">Classes</button>
+</div>
+<div class="teacher-section active" id="tab-overview"><h3>Class overview</h3><p id="teacherOverview">Your class adventure is ready!</p><h3>Recent rewards</h3><div id="rewardHistory">No rewards yet.</div></div>
+<div class="teacher-section" id="tab-settings"><h3>Class settings</h3>
+<div class="field"><label>Class name</label><input id="classNameInput" placeholder="Year 1B"></div>
+<div class="field"><label>Quiet quest duration</label><select id="durationInput"><option value="60">1 minute</option><option value="90">1 minute 30 seconds</option><option value="120" selected>2 minutes</option><option value="180">3 minutes</option><option value="300">5 minutes</option></select></div>
+<div class="field"><label>Points for each successful quest</label><select id="pointsInput"><option value="5">5 points</option><option value="10" selected>10 points</option><option value="15">15 points</option><option value="20">20 points</option><option value="25">25 points</option></select></div>
+<div class="field"><label>Celebration goal</label><input id="goalInput" type="number" min="10" value="100"></div>
+<button class="btn btn-purple" onclick="saveSettings()">Save settings</button></div>
+<div class="teacher-section" id="tab-rewards"><h3>Manage class rewards</h3>
+<div class="field"><label>Add or remove points</label><input id="adjustPoints" type="number" value="10"></div><button class="btn btn-purple" onclick="adjustClassPoints()">Apply points</button>
+<div class="field"><label>Give the class a collectible</label><select id="manualReward"></select></div><button class="btn btn-light" onclick="grantManualReward()">Give collectible</button>
+<div class="field"><button class="btn btn-reset" onclick="resetClassProgress()">Reset this class's progress</button></div></div>
+<div class="teacher-section" id="tab-classes"><h3>Manage classes</h3>
+<div class="field"><label>Add a class</label><input id="newClassName" placeholder="Example: Year 1A"></div><button class="btn btn-purple" onclick="addClass()">Add class</button>
+<div class="field"><label>Switch current class</label><select id="classSwitcher" onchange="switchClass(this.value)"></select></div></div>
+</div></div>
 
 <script>
-
-const characters = [
-
-  {emoji:"🦄",name:"Sparkle the Unicorn"},
-
-  {emoji:"🐰",name:"Cotton the Bunny"},
-
-  {emoji:"🐱",name:"Luna the Kitty"},
-
-  {emoji:"🧚",name:"Petal the Fairy"},
-
-  {emoji:"🐻",name:"Honey the Bear"},
-
-  {emoji:"🐸",name:"Daisy the Frog"},
-
-  {emoji:"🐼",name:"Mochi the Panda"},
-
-  {emoji:"🦋",name:"Twinkle the Butterfly"},
-
-  {emoji:"🐨",name:"Cloud the Koala"},
-
-  {emoji:"🐣",name:"Sunny the Chick"},
-
-  {emoji:"🦊",name:"Peach the Fox"},
-
-  {emoji:"🐉",name:"Pudding the Dragon"},
-
-  {emoji:"🐧",name:"Pebble the Penguin"},
-
-  {emoji:"🐶",name:"Biscuit the Puppy"},
-
-  {emoji:"🦌",name:"Willow the Deer"},
-
-  {emoji:"🐙",name:"Bubbles the Octopus"}
-
+const characters=[
+{name:"Pip the Baby Dragon",emoji:"🐉"},{name:"Boba the Sparkle Dumpling",emoji:"🍡"},{name:"Glim the Crystal Axolotl",emoji:"🦎"},{name:"Mochi the Moon Bunny",emoji:"🐰"},
+{name:"Sprout the Garden Sprite",emoji:"🌱"},{name:"Nova the Star Fox",emoji:"🦊"},{name:"Pebble the Pocket Golem",emoji:"🪨"},{name:"Lumi the Cloud Kitten",emoji:"🐱"},
+{name:"Waffle the Cozy Bear",emoji:"🧸"},{name:"Dewdrop the Fairy Frog",emoji:"🐸"},{name:"Comet the Space Pup",emoji:"🐶"},{name:"Poppy the Petal Deer",emoji:"🦌"},
+{name:"Fizz the Jellyfish",emoji:"🪼"},{name:"Button the Mushroom Pal",emoji:"🍄"},{name:"Twinkle the Tiny Unicorn",emoji:"🦄"},{name:"Sunny the Honey Bee",emoji:"🐝"}
 ];
+const worlds=[
+{name:"Blockcraft Valley",emoji:"🏡",unlock:0,description:"Your adventure begins here"},
+{name:"Galaxy Outpost",emoji:"🚀",unlock:100,description:"Explore the stars"},
+{name:"Squishy Snackland",emoji:"🍡",unlock:250,description:"A world of sweet surprises"},
+{name:"Rainbow Reef",emoji:"🐠",unlock:500,description:"Discover an underwater kingdom"},
+{name:"Cosmic Academy",emoji:"🔮",unlock:1000,description:"The ultimate magical world"}
+];
+const defaultClass=()=>({name:"Year 1B",points:0,found:[],history:[],settings:{duration:120,points:10,goal:100,sensitivity:5}});
+let database;
+try{database=JSON.parse(localStorage.getItem("mbw_v2")||"null")}catch(e){database=null}
+if(!database||!Array.isArray(database.classes)||!database.classes.length)database={current:0,classes:[defaultClass()]};
+database.current=Math.min(Math.max(0,Number(database.current)||0),database.classes.length-1);
+let currentClass=database.classes[database.current];
+currentClass.settings={...defaultClass().settings,...(currentClass.settings||{})};
+currentClass.found=Array.isArray(currentClass.found)?currentClass.found:[];
+currentClass.history=Array.isArray(currentClass.history)?currentClass.history:[];
+let audioContext=null,analyser=null,microphone=null,audioData=null,animationFrame=null;
+let running=false,remaining=currentClass.settings.duration,lastTick=0,soundLevel=0;
 
-let collected = JSON.parse(
-
-  localStorage.getItem("year1bCollection") || "[]"
-
-);
-
-let audioContext;
-
-let analyser;
-
-let microphone;
-
-let stream;
-
-let running = false;
-
-let quietSeconds = 0;
-
-let lastTime = 0;
-
-let animationId;
-
-const startBtn = document.getElementById("startBtn");
-
-const sensitivity = document.getElementById("sensitivity");
-
-function saveCollection() {
-
-  localStorage.setItem(
-
-    "year1bCollection",
-
-    JSON.stringify(collected)
-
-  );
-
+function saveDatabase(){localStorage.setItem("mbw_v2",JSON.stringify(database))}
+function saveCurrentClass(){database.classes[database.current]=currentClass;saveDatabase()}
+function formatTime(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function updateDisplay(){
+document.getElementById("headerClassName").textContent=currentClass.name+" Adventure";
+document.getElementById("pointsDisplay").textContent=currentClass.points;
+document.getElementById("friendsDisplay").textContent=currentClass.found.length+" / 16";
+document.getElementById("worldsDisplay").textContent=worlds.filter(w=>currentClass.points>=w.unlock).length+" / 5";
+const goal=Math.max(1,currentClass.settings.goal),progress=currentClass.points%goal;
+document.getElementById("progressFill").style.width=Math.min(100,progress/goal*100)+"%";
+document.getElementById("progressText").textContent=currentClass.points+" points collected";
+document.getElementById("goalText").textContent="Goal: "+goal;
+document.getElementById("timerDisplay").textContent=formatTime(Math.ceil(remaining));
+document.getElementById("sensitivity").value=currentClass.settings.sensitivity;
+document.getElementById("sensitivityValue").textContent=currentClass.settings.sensitivity;
+renderWorlds();renderCollection();
 }
-
-function renderCollection() {
-
-  const gallery = document.getElementById("collection");
-
-  gallery.innerHTML = "";
-
-  document.getElementById("count").textContent =
-
-    collected.length + " characters collected";
-
-  collected.forEach(index => {
-
-    const character = characters[index];
-
-    const card = document.createElement("div");
-
-    card.className = "character";
-
-    const emoji = document.createElement("div");
-
-    emoji.className = "emoji";
-
-    emoji.textContent = character.emoji;
-
-    const name = document.createElement("div");
-
-    name.className = "name";
-
-    name.textContent = character.name;
-
-    card.append(emoji,name);
-
-    gallery.appendChild(card);
-
-  });
-
+function renderWorlds(){
+const container=document.getElementById("worldGrid");container.innerHTML="";
+worlds.forEach(w=>{const unlocked=currentClass.points>=w.unlock;const item=document.createElement("div");item.className="world"+(unlocked?"":" locked");item.innerHTML=`<div class="world-art">${unlocked?w.emoji:"🔒"}</div><h4>${w.name}</h4><p>${unlocked?w.description:"Unlock at "+w.unlock+" points"}</p>`;container.appendChild(item)});
 }
-
-function showStatus(text,colour) {
-
-  document.getElementById("status").textContent = text;
-
-  document.getElementById("status").style.color = colour;
-
+function renderCollection(){
+const container=document.getElementById("collectionGrid");container.innerHTML="";
+characters.forEach((c,i)=>{const found=currentClass.found.includes(i);const item=document.createElement("div");item.className="collectible"+(found?"":" not-found");item.innerHTML=`<div class="character">${found?c.emoji:"❔"}</div><div class="character-name">${found?c.name.split(" ")[0]:"Mystery friend"}</div>`;container.appendChild(item)});
 }
-
-function stopMicrophone() {
-
-  if (animationId) cancelAnimationFrame(animationId);
-
-  animationId = null;
-
-  if (stream) {
-
-    stream.getTracks().forEach(track => track.stop());
-
-    stream = null;
-
-  }
-
-  if (audioContext) {
-
-    audioContext.close();
-
-    audioContext = null;
-
-  }
-
+function setStatus(title,description,emoji="🐉"){
+document.getElementById("soundStatus").textContent=title;
+document.getElementById("soundDescription").textContent=description;
+document.getElementById("soundOrb").textContent=emoji;
 }
-
-async function startGame() {
-
-  if (running) return;
-
-  if (!navigator.mediaDevices ||
-
-      !navigator.mediaDevices.getUserMedia) {
-
-    document.getElementById("message").textContent =
-
-      "Microphone unavailable. Open this website in a supported browser over HTTPS.";
-
-    return;
-
-  }
-
-  startBtn.disabled = true;
-
-  document.getElementById("message").textContent =
-
-    "Please allow microphone access...";
-
-  try {
-
-    stream = await navigator.mediaDevices.getUserMedia({
-
-      audio: {
-
-        echoCancellation: false,
-
-        noiseSuppression: false,
-
-        autoGainControl: false
-
-      }
-
-    });
-
-    const AudioContextClass =
-
-      window.AudioContext || window.webkitAudioContext;
-
-    if (!AudioContextClass) {
-
-      throw new Error("Audio measurement is not supported.");
-
-    }
-
-    audioContext = new AudioContextClass();
-
-    await audioContext.resume();
-
-    analyser = audioContext.createAnalyser();
-
-    analyser.fftSize = 2048;
-
-    microphone = audioContext.createMediaStreamSource(stream);
-
-    microphone.connect(analyser);
-
-    running = true;
-
-    lastTime = performance.now();
-
-    showStatus("Listening... 🌸","#a17ab5");
-
-    document.getElementById("message").textContent =
-
-      "Let's earn a magical friend!";
-
-    startBtn.disabled = false;
-
-    animationId = requestAnimationFrame(updateMeter);
-
-  } catch (error) {
-
-    stopMicrophone();
-
-    startBtn.disabled = false;
-
-    showStatus("Microphone not available","#ce7193");
-
-    document.getElementById("message").textContent =
-
-      "Please allow microphone access in your browser settings and try again.";
-
-  }
-
+async function startQuest(){
+if(running)return;
+try{
+if(!navigator.mediaDevices?.getUserMedia)throw new Error("Microphone access needs a secure HTTPS website.");
+if(!audioContext){
+const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+microphone=stream;
+audioContext=new(window.AudioContext||window.webkitAudioContext)();
+analyser=audioContext.createAnalyser();analyser.fftSize=512;
+audioContext.createMediaStreamSource(stream).connect(analyser);
+audioData=new Uint8Array(analyser.fftSize);
 }
-
-function updateMeter(now) {
-
-  if (!running) return;
-
-  const elapsed = Math.min((now - lastTime) / 1000, 0.1);
-
-  lastTime = now;
-
-  const data = new Uint8Array(analyser.fftSize);
-
-  analyser.getByteTimeDomainData(data);
-
-  let sum = 0;
-
-  for (let i = 0; i < data.length; i++) {
-
-    const sample = (data[i] - 128) / 128;
-
-    sum += sample * sample;
-
-  }
-
-  const volume = Math.sqrt(sum / data.length);
-
-  const percent = Math.min(100, volume * 500);
-
-  document.getElementById("bar").style.width =
-
-    percent + "%";
-
-  const threshold = Number(sensitivity.value) * 0.01;
-
-  const quiet = volume < threshold;
-
-  if (quiet) {
-
-    quietSeconds += elapsed;
-
-    showStatus("🌸 LOVELY AND QUIET! 🌸","#62ad8c");
-
-    document.getElementById("bar").style.background =
-
-      "#78cba7";
-
-    document.getElementById("noiseText").textContent =
-
-      "Beautiful quiet voices!";
-
-    document.getElementById("message").textContent =
-
-      "Keep going! Your surprise is getting closer.";
-
-  } else {
-
-    quietSeconds = 0;
-
-    showStatus("A LITTLE TOO LOUD! 💗","#d47c9e");
-
-    document.getElementById("bar").style.background =
-
-      "#e58a9c";
-
-    document.getElementById("noiseText").textContent =
-
-      "The noise level is above our quiet limit.";
-
-    document.getElementById("message").textContent =
-
-      "Let's try two quiet minutes again!";
-
-  }
-
-  const remaining = Math.max(0,120 - quietSeconds);
-
-  const minutes = Math.floor(remaining / 60);
-
-  const seconds = Math.floor(remaining % 60);
-
-  document.getElementById("timer").textContent =
-
-    String(minutes).padStart(2,"0") + ":" +
-
-    String(seconds).padStart(2,"0");
-
-  if (quietSeconds >= 120) {
-
-    unlockCharacter();
-
-    quietSeconds = 0;
-
-  }
-
-  animationId = requestAnimationFrame(updateMeter);
-
+if(audioContext.state==="suspended")await audioContext.resume();
+running=true;lastTick=performance.now();
+document.getElementById("soundOrb").classList.add("listening");
+setStatus("The portal is listening!","Let's keep our classroom calm.","✨");
+document.getElementById("startButton").textContent="Quest running";
+animationFrame=requestAnimationFrame(measureSound);
+}catch(error){
+setStatus("Microphone needed","Please allow microphone access in your browser settings.","🎤");
+document.getElementById("portalMessage").textContent=error.message||"Please allow microphone access and try again.";
 }
-
-function unlockCharacter() {
-
-  const available = characters
-
-    .map((character,index) => index)
-
-    .filter(index => !collected.includes(index));
-
-  if (available.length === 0) {
-
-    document.getElementById("message").textContent =
-
-      "You've collected every magical friend! ✨";
-
-    return;
-
-  }
-
-  const index = available[
-
-    Math.floor(Math.random() * available.length)
-
-  ];
-
-  collected.push(index);
-
-  saveCollection();
-
-  renderCollection();
-
-  document.getElementById("surpriseEmoji").textContent =
-
-    characters[index].emoji;
-
-  document.getElementById("surpriseName").textContent =
-
-    characters[index].name;
-
-  document.getElementById("surprise").style.display =
-
-    "flex";
-
 }
-
-function closeSurprise() {
-
-  document.getElementById("surprise").style.display =
-
-    "none";
-
+function measureSound(timestamp){
+if(!running)return;
+analyser.getByteTimeDomainData(audioData);let sum=0;
+for(let i=0;i<audioData.length;i++){const v=(audioData[i]-128)/128;sum+=v*v}
+soundLevel=Math.min(100,Math.round(Math.sqrt(sum/audioData.length)*500));
+document.getElementById("meterFill").style.width=soundLevel+"%";
+const threshold=2+currentClass.settings.sensitivity*1.5;
+const elapsed=Math.min(1,(timestamp-lastTick)/1000);lastTick=timestamp;
+if(soundLevel<=threshold){
+remaining=Math.max(0,remaining-elapsed);
+setStatus("Beautifully quiet!","Keep going... you're doing brilliantly.","🌟");
+}else{
+remaining=currentClass.settings.duration;
+setStatus("A little too noisy!","Let's try again together.","🤫");
 }
-
-function pauseGame() {
-
-  if (!running) return;
-
-  running = false;
-
-  stopMicrophone();
-
-  startBtn.disabled = false;
-
-  showStatus("PAUSED 🌷","#a17ab5");
-
-  document.getElementById("message").textContent =
-
-    "Take a little break. Press START to continue.";
-
-  document.getElementById("bar").style.width = "0%";
-
+document.getElementById("timerDisplay").textContent=formatTime(Math.ceil(remaining));
+if(remaining<=0){finishQuest();return}
+animationFrame=requestAnimationFrame(measureSound);
 }
-
-function resetGame() {
-
-  running = false;
-
-  stopMicrophone();
-
-  quietSeconds = 0;
-
-  startBtn.disabled = false;
-
-  document.getElementById("timer").textContent = "02:00";
-
-  document.getElementById("bar").style.width = "0%";
-
-  document.getElementById("noiseText").textContent =
-
-    "Waiting for microphone...";
-
-  showStatus("Ready to begin! 🌸","#a17ab5");
-
-  document.getElementById("message").textContent =
-
-    "Two minutes of quiet unlocks a surprise!";
-
+function pauseQuest(){
+running=false;if(animationFrame)cancelAnimationFrame(animationFrame);
+document.getElementById("soundOrb").classList.remove("listening");
+document.getElementById("startButton").textContent="Continue quest ✨";
+setStatus("Quest paused","Take a little break.","⏸️");
 }
-
-sensitivity.addEventListener("input", () => {
-
-  document.getElementById("sensitivityText").textContent =
-
-    "Sensitivity: " + sensitivity.value;
-
-});
-
-renderCollection();
-
+function resetQuest(){
+pauseQuest();remaining=currentClass.settings.duration;
+document.getElementById("meterFill").style.width="0%";
+updateDisplay();setStatus("The portal is sleeping","Press start when everyone is ready!","🐉");
+}
+function finishQuest(){
+running=false;if(animationFrame)cancelAnimationFrame(animationFrame);
+const earned=currentClass.settings.points;currentClass.points+=earned;
+const available=characters.map((c,i)=>i).filter(i=>!currentClass.found.includes(i));
+let rewardMessage="Amazing teamwork!";
+if(available.length){const chosen=available[Math.floor(Math.random()*available.length)];currentClass.found.push(chosen);rewardMessage="You discovered "+characters[chosen].name+" "+characters[chosen].emoji+"!"}
+currentClass.history.unshift({date:new Date().toLocaleString(),points:earned,reward:rewardMessage});
+currentClass.history=currentClass.history.slice(0,30);
+saveCurrentClass();remaining=currentClass.settings.duration;updateDisplay();
+document.getElementById("soundOrb").classList.remove("listening");
+document.getElementById("startButton").textContent="Start another quest ✨";
+setStatus("QUEST COMPLETE!","You earned "+earned+" points!","🎉");
+document.getElementById("portalMessage").textContent=rewardMessage;
+document.getElementById("encouragement").textContent=rewardMessage;
+}
+function changeSensitivity(value){currentClass.settings.sensitivity=Number(value);document.getElementById("sensitivityValue").textContent=value;saveCurrentClass()}
+function openTeacher(){document.getElementById("teacherModal").classList.add("open");loadTeacherCentre()}
+function closeTeacher(){document.getElementById("teacherModal").classList.remove("open")}
+function showTeacherTab(tab,button){
+document.querySelectorAll(".teacher-section").forEach(s=>s.classList.remove("active"));
+document.querySelectorAll(".teacher-tab").forEach(b=>b.classList.remove("active"));
+document.getElementById("tab-"+tab).classList.add("active");button.classList.add("active");
+}
+function loadTeacherCentre(){
+document.getElementById("classNameInput").value=currentClass.name;
+document.getElementById("durationInput").value=currentClass.settings.duration;
+document.getElementById("pointsInput").value=currentClass.settings.points;
+document.getElementById("goalInput").value=currentClass.settings.goal;
+document.getElementById("teacherOverview").textContent=currentClass.name+" has "+currentClass.points+" points and has discovered "+currentClass.found.length+" magical friends.";
+document.getElementById("rewardHistory").innerHTML=currentClass.history.length?currentClass.history.map(e=>`<div class="notice"><strong>${e.points} points</strong> · ${e.date}<br>${e.reward}</div>`).join(""):"No rewards yet.";
+const reward=document.getElementById("manualReward");reward.innerHTML="";
+characters.forEach((c,i)=>{const o=document.createElement("option");o.value=i;o.textContent=c.emoji+" "+c.name;reward.appendChild(o)});
+const switcher=document.getElementById("classSwitcher");switcher.innerHTML="";
+database.classes.forEach((c,i)=>{const o=document.createElement("option");o.value=i;o.textContent=c.name;switcher.appendChild(o)});
+switcher.value=database.current;
+}
+function saveSettings(){
+currentClass.name=document.getElementById("classNameInput").value.trim()||"My Class";
+currentClass.settings.duration=Number(document.getElementById("durationInput").value);
+currentClass.settings.points=Number(document.getElementById("pointsInput").value);
+currentClass.settings.goal=Math.max(10,Number(document.getElementById("goalInput").value)||100);
+remaining=currentClass.settings.duration;saveCurrentClass();updateDisplay();loadTeacherCentre();alert("Class settings saved!");
+}
+function adjustClassPoints(){
+const amount=Number(document.getElementById("adjustPoints").value);if(!Number.isFinite(amount))return;
+currentClass.points=Math.max(0,currentClass.points+amount);
+currentClass.history.unshift({date:new Date().toLocaleString(),points:amount,reward:"Teacher adjusted class points"});
+saveCurrentClass();updateDisplay();loadTeacherCentre();
+}
+function grantManualReward(){
+const index=Number(document.getElementById("manualReward").value);
+if(!currentClass.found.includes(index)){
+currentClass.found.push(index);
+currentClass.history.unshift({date:new Date().toLocaleString(),points:0,reward:"Teacher awarded "+characters[index].name});
+saveCurrentClass();updateDisplay();loadTeacherCentre();alert("Collectible awarded!");
+}else alert("This friend has already been discovered!");
+}
+function resetClassProgress(){
+if(!confirm("Reset this class's points, friends and reward history?"))return;
+currentClass.points=0;currentClass.found=[];currentClass.history=[];
+saveCurrentClass();resetQuest();updateDisplay();loadTeacherCentre();
+}
+function openClassMenu(){openTeacher();showTeacherTab("classes",document.querySelectorAll(".teacher-tab")[3])}
+function addClass(){
+const name=document.getElementById("newClassName").value.trim();if(!name){alert("Please enter a class name.");return}
+database.classes.push({...defaultClass(),name});database.current=database.classes.length-1;
+currentClass=database.classes[database.current];saveDatabase();resetQuest();updateDisplay();loadTeacherCentre();document.getElementById("newClassName").value="";
+}
+function switchClass(value){
+pauseQuest();database.current=Number(value);currentClass=database.classes[database.current];
+remaining=currentClass.settings.duration;saveDatabase();updateDisplay();loadTeacherCentre();
+}
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&running)pauseQuest()});
+window.addEventListener("beforeunload",()=>{if(microphone)microphone.getTracks().forEach(track=>track.stop())});
+updateDisplay();loadTeacherCentre();
 </script>
-
 </body>
-
 </html>
+
