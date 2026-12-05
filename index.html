@@ -3,823 +3,240 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Magical Block Worlds</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magical Block Worlds ✨</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@600;700;800;900&display=swap');
+
 :root {
-  --purple:#7955c9;
-  --deep:#49318b;
-  --pink:#f4a9dc;
-  --blue:#9bcbf5;
-  --green:#a9df87;
-  --cream:#fffaff;
-  --ink:#382b60;
+ --purple:#7355b7;--dark:#40316e;--pink:#ffacd1;
+ --gold:#ffdc83;--mint:#a8ebd1;--white:#fffdf9;
 }
 *{box-sizing:border-box}
-body {
-  margin:0;
-  font-family: "Trebuchet MS",Arial,sans-serif;
-  color:var(--ink);
-  background:linear-gradient(135deg,#e9e3ff,#fceafa,#e1f3ff);
-  min-height:100vh;
+body{margin:0;font-family:Nunito,sans-serif;color:var(--dark)}
+button{font:inherit;cursor:pointer;border:0}
+.world{
+ min-height:100vh;padding:18px;
+ background:
+ radial-gradient(ellipse at 15% 15%,#fff 0 5%,transparent 5.5%),
+ radial-gradient(ellipse at 85% 10%,#fff 0 4%,transparent 4.5%),
+ linear-gradient(#9edcf6,#e0e9ff 48%,#bcebd0);
+ overflow:hidden;position:relative;
 }
-button,input,select{font:inherit}
-button{cursor:pointer}
-.app {
-  min-height:100vh;
-  display:grid;
-  grid-template-columns:225px 1fr;
+header{max-width:1250px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;position:relative;z-index:3}
+.logo{font:800 29px 'Baloo 2';color:#51408d}
+.stars{background:#fff3bd;border-radius:30px;padding:10px 17px;font-weight:900}
+button{transition:.2s}
+button:hover{transform:translateY(-3px)}
+.btn{padding:12px 19px;border-radius:18px;background:#fff;box-shadow:0 5px 0 #d7c8ec;color:#59468e;font-weight:900}
+.pink{background:linear-gradient(135deg,#ffb7d7,#ff88bb);color:#743c77;box-shadow:0 5px 0 #dc78a9}
+.gold{background:linear-gradient(135deg,#ffe9a1,#ffc85d);color:#80551e;box-shadow:0 5px 0 #dba44c}
+.castle{text-align:center;height:245px;position:relative;z-index:1;margin-top:10px}
+.castle svg{height:100%;max-width:100%;filter:drop-shadow(0 12px 8px #55427b55)}
+main{max-width:1250px;margin:auto;position:relative;z-index:2}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;margin-bottom:28px}
+.welcome,.zima,.card,.feature{
+ border:3px solid white;border-radius:27px;
+ box-shadow:0 12px 30px #4c397b22;
 }
-.sidebar {
-  background:linear-gradient(180deg,#9a78e4,#7052bd);
-  padding:22px 15px;
-  color:white;
-  display:flex;
-  flex-direction:column;
-  gap:13px;
-  box-shadow:5px 0 25px #5a3b9520;
-  z-index:2;
+.welcome{background:#ffffffdf;padding:25px}
+h1{font:800 clamp(35px,5vw,55px)/1 'Baloo 2';margin:8px 0;color:#59418d}
+.welcome p{color:#7c7198;font-weight:800;line-height:1.5}
+.zima{background:linear-gradient(140deg,#dcd0ff,#fbdcf1);display:flex;align-items:center;justify-content:center;gap:10px;padding:15px}
+.dragon{font-size:110px;filter:drop-shadow(0 8px 6px #51408044)}
+.zima h2{font:800 26px 'Baloo 2';margin:0}
+.zima p{font-size:13px;color:#796c9b;font-weight:800}
+.heading{font:800 32px 'Baloo 2';color:white;text-shadow:0 3px 5px #526c8a;margin:15px 0}
+.kingdoms{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.card{padding:0;overflow:hidden;background:white;text-align:left;color:#504080}
+.art{height:145px;display:grid;place-items:center;font-size:83px;position:relative;overflow:hidden}
+.art:before{content:"✧ ✦ ✧";position:absolute;top:10px;color:white;font-size:20px;letter-spacing:15px}
+.art span{filter:drop-shadow(0 8px 5px #493b6a55)}
+.card-info{padding:12px 15px}
+.card strong{font:800 21px 'Baloo 2'}
+.card small{display:block;color:#9185a8;font-weight:800}
+.c1{background:linear-gradient(#9edbf6,#c8e7ff)}
+.c2{background:linear-gradient(#a8eac2,#d3f5bd)}
+.c3{background:linear-gradient(#86d8ec,#d2f5ff)}
+.c4{background:linear-gradient(#8d88c9,#d9c9ff)}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:22px}
+.feature{padding:17px;background:#fffdf4;display:flex;align-items:center;gap:13px;text-align:left;color:#51417e}
+.feature span{font-size:38px}
+.feature strong{font:800 20px 'Baloo 2';display:block}
+.feature small{color:#9489a9;font-weight:800}
+footer{text-align:center;color:white;font-weight:900;text-shadow:0 2px 4px #56758c;margin:25px}
+.panel{display:none;position:fixed;inset:0;background:#261d4988;z-index:10;align-items:center;justify-content:center;padding:15px;backdrop-filter:blur(6px)}
+.panel.open{display:flex}
+.dialog{background:#fffaf6;border:4px solid white;border-radius:28px;padding:22px;width:min(750px,100%);max-height:90vh;overflow:auto;box-shadow:0 20px 70px #21184455}
+.dialog-head{display:flex;justify-content:space-between;align-items:center}
+.dialog h2{font:800 30px 'Baloo 2';margin:0;color:#58448c}
+.close{border-radius:50%;width:38px;height:38px;background:#eee5ff;font-size:23px;color:#614b94}
+.muted{color:#8b80a1;font-weight:800}
+.shop{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.item{background:white;border:2px solid #e9def8;border-radius:18px;padding:13px;text-align:center}
+.item div{font-size:38px}
+.item button{background:#ffe4a0;padding:8px 12px;border-radius:12px;font-weight:900}
+.item button:disabled{background:#e9e5ed;color:#999}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
+.meter{background:#e4f7ed;border-radius:22px;padding:25px;text-align:center}
+.gauge{height:22px;border-radius:20px;background:linear-gradient(90deg,#6ed49d,#ffe17b,#ff9292);margin:20px 0;overflow:hidden}
+.fill{height:100%;width:0;background:#624b9c;opacity:.2}
+.number{font:800 45px 'Baloo 2'}
+.field{display:block;font-weight:900;margin:12px 0}
+.field input,.field select{display:block;width:100%;padding:12px;border:2px solid #e7dafa;border-radius:12px;margin-top:5px}
+@media(max-width:800px){
+ .hero{grid-template-columns:1fr}
+ .kingdoms{grid-template-columns:repeat(2,1fr)}
+ .features{grid-template-columns:1fr}
+ .castle{height:190px}
 }
-.logo {
-  font-size:27px;
-  line-height:1.05;
-  font-weight:1000;
-  text-align:center;
-  padding:12px 5px 25px;
-  text-shadow:2px 3px 0 #54348b;
-}
-.logo span{color:#ffe38b}
-.nav {
-  border:1px solid #ffffff55;
-  border-radius:19px;
-  padding:14px;
-  color:white;
-  background:#ffffff22;
-  font-weight:800;
-  text-align:left;
-  transition:.2s;
-}
-.nav:hover,.nav.active{background:#ffffff55;transform:translateX(3px)}
-.class-tag {
-  margin-top:auto;
-  background:#ffffff30;
-  border-radius:20px;
-  padding:17px;
-  text-align:center;
-  line-height:1.7;
-}
-main{min-width:0;padding:22px 26px 35px}
-.topbar {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  margin-bottom:16px;
-}
-.friend-tag,.points,.round-btn {
-  background:#ffffffd9;
-  border:1px solid #fff;
-  box-shadow:0 5px 18px #5740a01c;
-  border-radius:30px;
-  padding:10px 18px;
-  display:flex;
-  align-items:center;
-  gap:12px;
-  font-weight:900;
-}
-.friend-tag{font-size:15px}
-.points{color:#6842ac;font-size:20px}
-.round-btn{font-size:22px;border:0}
-.top-actions{display:flex;gap:10px;align-items:center}
-.mini-zima{width:55px;height:55px}
-.hero {
-  position:relative;
-  overflow:hidden;
-  min-height:470px;
-  border-radius:32px;
-  padding:26px;
-  background:
-    radial-gradient(ellipse at 15% 80%,#c2e7b4 0 12%,transparent 33%),
-    radial-gradient(ellipse at 85% 75%,#9ed4f0 0 15%,transparent 36%),
-    linear-gradient(145deg,#a7d9f7,#d7c5ff 52%,#f9d9f0);
-  box-shadow:0 12px 35px #62449b22;
-}
-.hero:before {
-  content:"";
-  position:absolute;
-  width:500px;height:250px;
-  bottom:-110px;left:15%;
-  border-radius:50%;
-  background:linear-gradient(#9acb8c,#5d9c76);
-  box-shadow:300px -15px 0 15px #83bd91,-330px -5px 0 25px #b6d99c;
-}
-.hero:after {
-  content:"✦   ·       ✧       ·    ✦       ·       ✧";
-  position:absolute;inset:35px 0 auto;
-  text-align:center;color:#fff3a4;
-  font-size:28px;letter-spacing:24px;
-  pointer-events:none;
-}
-.castle {
-  position:absolute;right:20%;top:30px;
-  font-size:80px;filter:drop-shadow(0 8px 6px #7352a344);
-  opacity:.85;
-}
-.floating-island {
-  position:absolute;right:3%;top:40%;
-  width:130px;height:85px;
-  border-radius:50% 50% 30% 30%;
-  background:linear-gradient(#91c98c 55%,#8b6bc2 56%);
-  transform:rotate(-8deg);
-  box-shadow:0 18px 0 -5px #7352a5;
-}
-.hero-content {
-  position:relative;z-index:1;
-  display:grid;
-  grid-template-columns:minmax(220px,1fr) minmax(230px,330px);
-  gap:20px;align-items:center;
-  min-height:390px;
-}
-.zima-stage {
-  display:flex;align-items:center;justify-content:center;
-  min-height:340px;position:relative;
-}
-.zima-svg{width:min(100%,360px);height:auto;filter:drop-shadow(0 15px 10px #48317c30)}
-.speech {
-  background:#fff9ff;
-  border:3px solid #fff;
-  border-radius:26px;
-  padding:21px;
-  font-size:21px;
-  line-height:1.4;
-  font-weight:900;
-  box-shadow:0 8px 25px #6144a422;
-  position:relative;
-}
-.speech:after{
- content:"";position:absolute;left:-16px;bottom:30px;
- border-width:12px 18px 12px 0;border-style:solid;
- border-color:transparent #fff9ff transparent transparent;
-}
-.speech small{display:block;color:#8066bd;font-size:14px;margin-top:8px}
-.hero-side{display:flex;flex-direction:column;gap:17px;z-index:1}
-.noise-card {
-  background:#fffaffed;
-  border:3px solid white;
-  border-radius:27px;
-  padding:20px;
-  box-shadow:0 8px 25px #6144a422;
-}
-.noise-head{display:flex;justify-content:space-between;align-items:center;font-weight:1000;font-size:19px}
-.noise-star{font-size:27px}
-.noise-track {
-  height:31px;
-  border-radius:30px;
-  background:#e3d5f5;
-  margin:15px 0 8px;
-  overflow:hidden;
-  border:3px solid #d4c0ed;
-}
-.noise-fill {
-  height:100%;width:0%;
-  border-radius:30px;
-  background:linear-gradient(90deg,#8bdb68,#b5e76c);
-  transition:width .25s,background .25s;
-}
-.noise-status{text-align:center;font-weight:1000;font-size:19px;color:#6743a5}
-.noise-number{text-align:center;font-size:13px;color:#8876aa;margin-top:4px}
-.sensitivity{margin-top:17px}
-.sensitivity label{font-size:14px;font-weight:900;display:block;margin-bottom:8px}
-input[type=range]{width:100%;accent-color:#9368dc}
-.noise-controls{display:flex;gap:8px;margin-top:14px}
-.action {
-  border:0;border-radius:15px;padding:12px 15px;
-  background:#8061d0;color:white;font-weight:900;
-  box-shadow:0 4px 0 #60439f;
-}
-.action.secondary{background:#eee6fb;color:#63499a;box-shadow:0 4px 0 #d4c4ed}
-.action.pink{background:#f4c9e5;color:#8e4c83;box-shadow:0 4px 0 #dba6cc}
-.action.green{background:#a9df87;color:#376e42;box-shadow:0 4px 0 #7db65e}
-.action:active{transform:translateY(3px);box-shadow:none}
-.action:disabled{opacity:.5;cursor:not-allowed}
-.section-title{font-size:25px;font-weight:1000;margin:23px 0 14px}
-.kingdoms {
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;
-}
-.kingdom {
-  border:3px solid white;
-  border-radius:23px;
-  overflow:hidden;
-  background:#ffffffd9;
-  box-shadow:0 7px 20px #58418e19;
-  text-align:center;
-  padding:0 0 14px;
-  transition:.2s;
-}
-.kingdom:hover{transform:translateY(-4px)}
-.king-art {
-  height:135px;
-  display:flex;align-items:center;justify-content:center;
-  font-size:65px;
-  position:relative;overflow:hidden;
-}
-.king-art:before,.king-art:after{
- content:"";position:absolute;border-radius:50%;
- background:#ffffff55;width:90px;height:90px;
-}
-.king-art:after{width:40px;height:40px;left:15%;top:15%}
-.kingdom:nth-child(1) .king-art{background:linear-gradient(#f8c4e7,#ffdfae)}
-.kingdom:nth-child(2) .king-art{background:linear-gradient(#b7e7b0,#7dbb99)}
-.kingdom:nth-child(3) .king-art{background:linear-gradient(#a9d8ff,#d7c9ff)}
-.kingdom:nth-child(4) .king-art{background:linear-gradient(#b7b0fa,#8c83d3)}
-.king-art span{position:relative;z-index:1;filter:drop-shadow(0 6px 4px #48317c35)}
-.kingdom h3{margin:10px 5px 4px;font-size:16px}
-.kingdom p{font-size:12px;color:#82739e;margin:0 8px 10px}
-.kingdom .action{padding:9px 13px;font-size:13px}
-.locked{filter:grayscale(.45);opacity:.65}
-.locked .king-art:before{content:"🔒";font-size:28px;display:grid;place-items:center;z-index:3;background:#ffffffbb}
-.reward-strip {
-  display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:18px;
-}
-.reward-box {
-  border-radius:23px;padding:17px;
-  background:#ffffffd9;border:2px solid white;
-  display:flex;align-items:center;gap:14px;
-}
-.reward-box strong{display:block;font-size:17px}
-.reward-box small{color:#84739f}
-.reward-visual{font-size:37px}
-.view{display:none}
-.view.active{display:block}
-.panel {
-  background:#ffffffdb;border:2px solid white;
-  border-radius:26px;padding:22px;
-  box-shadow:0 8px 25px #6144a418;
-}
-.panel h2{margin-top:0}
-.costume-grid,.character-grid {
- display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px;
-}
-.costume {
- background:#f7f0ff;border:2px solid white;
- border-radius:19px;padding:14px;text-align:center;
-}
-.costume .item-art{font-size:42px;display:block;margin-bottom:7px}
-.costume h3{font-size:15px;margin:5px}
-.costume p{font-size:12px;color:#8878a5}
-.costume button{margin-top:5px}
-.character-card{
- background:#f6efff;border-radius:20px;padding:15px;text-align:center;
-}
-.character-card svg{width:100%;max-width:130px}
-.teacher-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.setting{background:#f7f1ff;border-radius:18px;padding:15px}
-.setting label{font-weight:900;display:block;margin-bottom:8px}
-.setting input[type=text],.setting input[type=number],.setting select{
- width:100%;padding:11px;border:2px solid #e0d4f3;border-radius:12px;background:white;color:var(--ink)
-}
-.modal-bg{
- display:none;position:fixed;inset:0;background:#2c1d4dbb;
- z-index:10;align-items:center;justify-content:center;padding:15px;
-}
-.modal-bg.show{display:flex}
-.modal{
- background:#fffaff;border-radius:26px;padding:23px;
- width:min(650px,100%);max-height:90vh;overflow:auto;
- box-shadow:0 15px 50px #25154155;
-}
-.modal-head{display:flex;justify-content:space-between;align-items:center}
-.close{border:0;background:#eee4fa;border-radius:50%;width:38px;height:38px;font-size:22px}
-.mobile-nav{display:none}
-#toast{
- position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
- background:#53388f;color:white;padding:13px 20px;border-radius:30px;
- z-index:20;display:none;box-shadow:0 5px 20px #33204a55;
- font-weight:900;text-align:center;
-}
-body.custom-bg{background-size:cover;background-position:center;background-attachment:fixed}
-body.custom-bg .app{background:#ffffff42}
-@media(max-width:900px){
- .app{grid-template-columns:1fr}
- .sidebar{display:none}
- main{padding:12px}
- .mobile-nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 13px}
- .mobile-nav .nav{white-space:nowrap;padding:10px 13px;font-size:13px}
- .hero{padding:16px;min-height:0}
- .hero-content{grid-template-columns:1fr;gap:10px}
- .zima-stage{min-height:240px}
- .zima-svg{max-width:250px}
- .hero-side{display:grid;grid-template-columns:1fr}
- .speech{font-size:17px}
- .kingdoms{grid-template-columns:repeat(2,minmax(0,1fr))}
- .king-art{height:110px}
- .topbar{flex-wrap:wrap}
- .teacher-grid{grid-template-columns:1fr}
-}
-@media(max-width:430px){
- .friend-tag{font-size:12px;padding:7px 10px}
- .mini-zima{width:42px;height:42px}
- .points{font-size:15px;padding:9px 12px}
- .round-btn{font-size:18px;padding:8px 11px}
- .kingdoms{gap:8px}
- .kingdom h3{font-size:14px}
- .reward-strip{grid-template-columns:1fr}
- .noise-card{padding:15px}
+@media(max-width:480px){
+ header{flex-wrap:wrap}.logo{font-size:22px}
+ .shop{grid-template-columns:repeat(2,1fr)}
+ .art{height:115px;font-size:65px}
 }
 </style>
 </head>
 <body>
-<div class="app">
-<aside class="sidebar">
-  <div class="logo">Magical<br><span>Block Worlds</span></div>
-  <button class="nav active" data-view="home">⌂ &nbsp; Home</button>
-  <button class="nav" data-view="rewards">🏆 &nbsp; Rewards</button>
-  <button class="nav" data-view="dress">✦ &nbsp; Dress Up Zima</button>
-  <button class="nav" data-view="worlds">Worlds</button>
-  <button class="nav" data-view="teacher">Teacher Centre</button>
-  <div class="class-tag"><strong id="classNameSide">Year 1B</strong><br>Welcome, adventurers!<br>✦</div>
-</aside>
-<main>
-  <div class="topbar">
-    <div class="friend-tag">
-      <svg class="mini-zima" viewBox="0 0 200 200" aria-label="Zima">
-        <use href="#zimaBody"/>
-      </svg>
-      <div>Your Class Friend<br><strong id="zimaNameTop">Zima</strong></div>
-    </div>
-    <div class="top-actions">
-      <div class="points">★ <span id="pointsTop">0</span></div>
-      <button class="round-btn" onclick="showView('dress')" aria-label="Wardrobe">♧</button>
-      <button class="round-btn" onclick="showView('teacher')" aria-label="Settings">⚙</button>
-    </div>
-  </div>
-  <div class="mobile-nav">
-    <button class="nav active" data-view="home">Home</button>
-    <button class="nav" data-view="rewards">Rewards</button>
-    <button class="nav" data-view="dress">Dress Up</button>
-    <button class="nav" data-view="worlds">Worlds</button>
-    <button class="nav" data-view="teacher">Teacher</button>
-  </div>
+<div class="world">
+<header>
+ <div class="logo">✨ Magical Block Worlds</div>
+ <div class="stars">⭐ <span id="stars">0</span></div>
+ <button class="btn" onclick="openPanel('teacher')">⚙ Teacher Centre</button>
+</header>
 
-  <section id="home" class="view active">
-    <div class="hero">
-      <div class="castle">🏰</div>
-      <div class="floating-island"></div>
-      <div class="hero-content">
-        <div class="zima-stage">
-          <svg class="zima-svg" viewBox="0 0 340 350" role="img" aria-label="Zima, a blue and purple baby dragon with green eyes">
-            <defs>
-              <linearGradient id="fur" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a9d9ff"/><stop offset=".55" stop-color="#9b80dc"/><stop offset="1" stop-color="#7355b7"/></linearGradient>
-              <linearGradient id="belly" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e8dcff"/><stop offset="1" stop-color="#b8a1e8"/></linearGradient>
-              <linearGradient id="wing" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d7b9ff"/><stop offset="1" stop-color="#8d75d0"/></linearGradient>
-            </defs>
-            <!-- tail -->
-            <path d="M235 260 Q320 270 295 205 Q280 175 255 205" fill="none" stroke="#8066c5" stroke-width="31" stroke-linecap="round"/>
-            <path d="M289 207 Q325 180 316 160 Q288 165 276 188" fill="#a88ce0"/>
-            <!-- wings -->
-            <path d="M95 205 Q5 105 32 75 Q85 87 120 155Z" fill="url(#wing)" stroke="#8067bf" stroke-width="5"/>
-            <path d="M245 205 Q330 105 305 75 Q255 87 220 155Z" fill="url(#wing)" stroke="#8067bf" stroke-width="5"/>
-            <path d="M45 92 Q70 128 96 157 M295 92 Q270 128 244 157" fill="none" stroke="#e9d8ff" stroke-width="5" stroke-linecap="round"/>
-            <!-- ears -->
-            <path d="M80 115 Q25 35 72 44 Q115 50 125 118" fill="#9679d4" stroke="#7457b9" stroke-width="5"/>
-            <path d="M260 115 Q315 35 268 44 Q225 50 215 118" fill="#9679d4" stroke="#7457b9" stroke-width="5"/>
-            <path d="M73 75 Q86 77 100 112 M267 75 Q254 77 240 112" fill="none" stroke="#f4c7ed" stroke-width="10" stroke-linecap="round"/>
-            <!-- body -->
-            <ellipse cx="170" cy="260" rx="91" ry="77" fill="url(#fur)" stroke="#7558b9" stroke-width="5"/>
-            <ellipse cx="170" cy="276" rx="49" ry="53" fill="url(#belly)"/>
-            <!-- feet -->
-            <ellipse cx="112" cy="319" rx="43" ry="20" fill="#9c83dc"/>
-            <ellipse cx="225" cy="319" rx="43" ry="20" fill="#9c83dc"/>
-            <!-- head -->
-            <path d="M77 155 Q68 70 170 67 Q272 70 263 155 Q269 245 170 253 Q71 245 77 155Z" fill="url(#fur)" stroke="#7558b9" stroke-width="5"/>
-            <!-- horns -->
-            <path d="M112 86 Q88 28 132 58 L143 83 M228 86 Q252 28 208 58 L197 83" fill="#e9c3f2" stroke="#8065bd" stroke-width="4"/>
-            <!-- fluff -->
-            <path d="M130 75 Q118 39 146 58 Q160 26 174 57 Q196 30 202 72" fill="#b9a0ef" stroke="#8065bd" stroke-width="3"/>
-            <!-- eyes -->
-            <ellipse cx="132" cy="158" rx="26" ry="34" fill="white"/>
-            <ellipse cx="208" cy="158" rx="26" ry="34" fill="white"/>
-            <ellipse cx="136" cy="163" rx="16" ry="23" fill="#55b96a"/>
-            <ellipse cx="204" cy="163" rx="16" ry="23" fill="#55b96a"/>
-            <ellipse cx="138" cy="166" rx="9" ry="16" fill="#253b35"/>
-            <ellipse cx="202" cy="166" rx="9" ry="16" fill="#253b35"/>
-            <circle cx="130" cy="151" r="8" fill="white"/>
-            <circle cx="196" cy="151" r="8" fill="white"/>
-            <!-- muzzle -->
-            <ellipse cx="170" cy="203" rx="39" ry="27" fill="#e8c9f2"/>
-            <ellipse cx="170" cy="190" rx="8" ry="6" fill="#624b8c"/>
-            <path d="M153 209 Q170 228 188 209" fill="none" stroke="#8c507e" stroke-width="5" stroke-linecap="round"/>
-            <circle cx="103" cy="195" r="12" fill="#ed9dca" opacity=".7"/>
-            <circle cx="237" cy="195" r="12" fill="#ed9dca" opacity=".7"/>
-            <!-- scarf -->
-            <path d="M108 242 Q170 265 232 242 L224 263 Q170 288 116 263Z" fill="#7d55c3"/>
-            <path d="M214 254 L245 295 L214 285Z" fill="#936dd7"/>
-            <path d="M170 248 L180 264 L198 266 L185 280 L188 298 L170 288 L153 298 L156 280 L143 266 L161 264Z" fill="#ffe18a" stroke="#d49b3d" stroke-width="3"/>
-          </svg>
-        </div>
-        <div class="hero-side">
-          <div class="speech" id="speech">
-            Good morning, Year 1B! Let's explore a magical world together!
-            <small>Zima is ready for an adventure!</small>
-          </div>
-          <div class="noise-card">
-            <div class="noise-head"><span>CLASS NOISE</span><span class="noise-star">✦</span></div>
-            <div class="noise-track"><div class="noise-fill" id="noiseFill"></div></div>
-            <div class="noise-status" id="noiseStatus">Ready to listen!</div>
-            <div class="noise-number" id="noiseNumber">Start the microphone when you're ready</div>
-            <div class="sensitivity">
-              <label>Microphone sensitivity: <span id="sensitivityText">Gentle</span></label>
-              <input id="sensitivity" type="range" min="1" max="10" value="3">
-              <small style="color:#8876aa">Lower = more forgiving · Higher = notices quieter sounds</small>
-            </div>
-            <div class="noise-controls">
-              <button class="action" id="micButton" onclick="toggleMic()">Start listening</button>
-              <button class="action secondary" onclick="calibrate()">Calibrate</button>
-            </div>
-            <div class="noise-number" id="micHelp">Microphone sound is measured locally. No audio is recorded or saved.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <h2 class="section-title">✦ Explore the Kingdoms!</h2>
-    <div class="kingdoms" id="homeKingdoms"></div>
-    <div class="reward-strip">
-      <div class="reward-box">
-        <div class="reward-visual">★</div>
-        <div><strong>Collect stars</strong><small>Earn stars during calm classroom challenges.</small></div>
-      </div>
-      <div class="reward-box">
-        <div class="reward-visual">♧</div>
-        <div><strong>Dress up Zima</strong><small>Unlock lovely outfits and accessories.</small></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="dress" class="view">
-    <h1 class="section-title">Zima's Wardrobe</h1>
-    <div class="panel">
-      <p>Collect stars and choose a new look for your class friend!</p>
-      <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap">
-        <div style="width:150px">
-          <svg viewBox="0 0 340 350" style="width:100%"><use href="#zimaBody"/></svg>
-        </div>
-        <div><h2 id="wardrobeName">Zima</h2><p>Star balance: <strong id="wardrobePoints">0</strong> ★</p><p id="equippedText">Your current look is ready for adventure.</p></div>
-      </div>
-    </div>
-    <h2 class="section-title">Costumes & accessories</h2>
-    <div class="costume-grid" id="costumeGrid"></div>
-  </section>
-
-  <section id="worlds" class="view">
-    <h1 class="section-title">The Magical Kingdoms</h1>
-    <p>Every kingdom has new friends, discoveries and adventures waiting for you.</p>
-    <div class="kingdoms" id="worldKingdoms"></div>
-    <div class="panel" style="margin-top:18px">
-      <h2 id="worldTitle">Choose your next adventure!</h2>
-      <p id="worldDescription">Collect stars to open new kingdoms and meet their friendly residents.</p>
-      <div id="worldFriends" class="character-grid"></div>
-    </div>
-  </section>
-
-  <section id="rewards" class="view">
-    <h1 class="section-title">Star Rewards</h1>
-    <div class="panel">
-      <h2>Your class treasure chest</h2>
-      <p>Stars are earned by keeping the classroom sound at a comfortable level during listening challenges.</p>
-      <h1 style="color:#7955c9"><span id="rewardPoints">0</span> ★</h1>
-      <p id="rewardMessage">Every little bit of teamwork counts!</p>
-      <button class="action" onclick="showView('dress')">Visit Zima's wardrobe</button>
-    </div>
-  </section>
-
-  <section id="teacher" class="view">
-    <h1 class="section-title">Teacher Centre</h1>
-    <div class="panel">
-      <h2>Classroom settings</h2>
-      <div class="teacher-grid">
-        <div class="setting">
-          <label>Class name</label>
-          <input type="text" id="classNameInput" value="Year 1B">
-        </div>
-        <div class="setting">
-          <label>Class friend name</label>
-          <input type="text" id="friendNameInput" value="Zima">
-        </div>
-        <div class="setting">
-          <label>Microphone sensitivity</label>
-          <input type="range" id="teacherSensitivity" min="1" max="10" value="3">
-          <small>Use the gentle setting for active classrooms.</small>
-        </div>
-        <div class="setting">
-          <label>Quiet challenge length (minutes)</label>
-          <select id="challengeLength">
-            <option value="1">1 minute</option>
-            <option value="2" selected>2 minutes</option>
-            <option value="3">3 minutes</option>
-            <option value="5">5 minutes</option>
-          </select>
-        </div>
-        <div class="setting">
-          <label>Upload your own background</label>
-          <input type="file" id="backgroundUpload" accept="image/*">
-          <small>Choose a classroom-friendly picture from your device.</small>
-          <button class="action secondary" onclick="clearBackground()">Remove custom background</button>
-        </div>
-        <div class="setting">
-          <label>Points for each quiet minute</label>
-          <input type="number" id="pointsRate" min="1" max="20" value="5">
-        </div>
-      </div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
-        <button class="action" onclick="saveSettings()">Save settings</button>
-        <button class="action secondary" onclick="resetPoints()">Reset class points</button>
-      </div>
-    </div>
-    <div class="panel" style="margin-top:18px">
-      <h2>Microphone help</h2>
-      <p>Allow microphone access when your browser asks. Use the Calibrate button while the classroom is at its normal background noise level. Zima will then look for sustained changes above that level, rather than reacting to every little movement.</p>
-      <p><strong>Tip:</strong> Try sensitivity 2 or 3 first. Every classroom is different, so test it with the children before using it as a reward challenge.</p>
-    </div>
-  </section>
-</main>
-</div>
-
-<div class="modal-bg" id="kingdomModal">
- <div class="modal">
-  <div class="modal-head"><h2 id="modalTitle">A new adventure!</h2><button class="close" onclick="closeModal()">×</button></div>
-  <p id="modalText"></p>
-  <div id="modalFriends" class="character-grid"></div>
- </div>
-</div>
-<div id="toast"></div>
-
-<!-- reusable illustrated character -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<div class="castle">
+<svg viewBox="0 0 500 250" xmlns="http://www.w3.org/2000/svg">
 <defs>
- <g id="zimaBody">
-  <path d="M235 260 Q320 270 295 205 Q280 175 255 205" fill="none" stroke="#8066c5" stroke-width="31" stroke-linecap="round"/>
-  <path d="M95 205 Q5 105 32 75 Q85 87 120 155Z" fill="#b69ce9" stroke="#8067bf" stroke-width="5"/>
-  <path d="M245 205 Q330 105 305 75 Q255 87 220 155Z" fill="#b69ce9" stroke="#8067bf" stroke-width="5"/>
-  <path d="M80 115 Q25 35 72 44 Q115 50 125 118 M260 115 Q315 35 268 44 Q225 50 215 118" fill="#9679d4" stroke="#7457b9" stroke-width="5"/>
-  <ellipse cx="170" cy="260" rx="91" ry="77" fill="#9680d6" stroke="#7558b9" stroke-width="5"/>
-  <ellipse cx="170" cy="276" rx="49" ry="53" fill="#e3d5fa"/>
-  <path d="M77 155 Q68 70 170 67 Q272 70 263 155 Q269 245 170 253 Q71 245 77 155Z" fill="#a9c9f5" stroke="#7558b9" stroke-width="5"/>
-  <path d="M112 86 Q88 28 132 58 L143 83 M228 86 Q252 28 208 58 L197 83" fill="#e9c3f2" stroke="#8065bd" stroke-width="4"/>
-  <path d="M130 75 Q118 39 146 58 Q160 26 174 57 Q196 30 202 72" fill="#b9a0ef"/>
-  <ellipse cx="132" cy="158" rx="26" ry="34" fill="white"/><ellipse cx="208" cy="158" rx="26" ry="34" fill="white"/>
-  <ellipse cx="136" cy="163" rx="16" ry="23" fill="#55b96a"/><ellipse cx="204" cy="163" rx="16" ry="23" fill="#55b96a"/>
-  <ellipse cx="138" cy="166" rx="9" ry="16" fill="#253b35"/><ellipse cx="202" cy="166" rx="9" ry="16" fill="#253b35"/>
-  <circle cx="130" cy="151" r="8" fill="white"/><circle cx="196" cy="151" r="8" fill="white"/>
-  <ellipse cx="170" cy="203" rx="39" ry="27" fill="#e8c9f2"/>
-  <ellipse cx="170" cy="190" rx="8" ry="6" fill="#624b8c"/>
-  <path d="M153 209 Q170 228 188 209" fill="none" stroke="#8c507e" stroke-width="5" stroke-linecap="round"/>
-  <path d="M108 242 Q170 265 232 242 L224 263 Q170 288 116 263Z" fill="#7d55c3"/>
-  <path d="M170 248 L180 264 L198 266 L185 280 L188 298 L170 288 L153 298 L156 280 L143 266 L161 264Z" fill="#ffe18a" stroke="#d49b3d" stroke-width="3"/>
- </g>
+ <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#fff0d9"/><stop offset="1" stop-color="#d9b6e7"/></linearGradient>
+ <linearGradient id="roof" x2="0" y2="1"><stop stop-color="#b69ae9"/><stop offset="1" stop-color="#6851ad"/></linearGradient>
 </defs>
+<ellipse cx="250" cy="228" rx="220" ry="19" fill="#4d9e8c" opacity=".5"/>
+<path d="M100 220V112h55V65h44v155M300 220V65h44v47h55v108" fill="url(#wall)" stroke="#9277b3" stroke-width="4"/>
+<path d="M85 116L127 35l42 81zM288 116l34-82 38 82z" fill="url(#roof)" stroke="#6955a5" stroke-width="4"/>
+<path d="M184 220V100h132v120" fill="url(#wall)" stroke="#9277b3" stroke-width="4"/>
+<path d="M174 104l76-83 77 83z" fill="url(#roof)" stroke="#6955a5" stroke-width="4"/>
+<path d="M226 220v-55a24 24 0 0 1 48 0v55" fill="#755da8" stroke="#fff" stroke-width="5"/>
+<g fill="#a9e9f1" stroke="white" stroke-width="4">
+<path d="M117 143q12-18 24 0v26h-24z"/><path d="M317 143q12-18 24 0v26h-24z"/>
+<path d="M205 112q10-16 20 0v25h-20z"/><path d="M276 112q10-16 20 0v25h-20z"/>
+</g>
+<g fill="#fff3bb"><path d="M127 35V8h5v27M320 34V5h5v29M247 22V0h6v22"/></g>
+<g fill="#ffb4d4"><circle cx="75" cy="204" r="9"/><circle cx="425" cy="202" r="10"/></g>
 </svg>
+</div>
+
+<main>
+<section class="hero">
+<div class="welcome">
+<div style="color:#a084c9;font-weight:900;letter-spacing:2px">✧ YOUR CLASSROOM ADVENTURE ✧</div>
+<h1 id="welcome">Welcome, explorers!</h1>
+<p>A magical world full of discoveries, friendly creatures and brilliant learning. Every kind choice and great effort earns a little sparkle.</p>
+<button class="btn pink" onclick="openPanel('worlds')">Explore kingdoms ✨</button>
+<button class="btn gold" onclick="openPanel('meter')">Noise meter 🔔</button>
+</div>
+<div class="zima">
+<div class="dragon">🐉</div>
+<div><h2>Meet Zima!</h2><p>Your fluffy little adventure buddy. Zima loves kind friends and curious minds.</p><button class="btn" onclick="openPanel('wardrobe')">Dress up Zima</button></div>
+</div>
+</section>
+
+<h2 class="heading">✦ Choose your kingdom ✦</h2>
+<section class="kingdoms">
+<button class="card" onclick="kingdom(0)"><div class="art c1"><span>🏰</span></div><div class="card-info"><strong>Cloudtop Castle</strong><small>A sky-high adventure</small></div></button>
+<button class="card" onclick="kingdom(1)"><div class="art c2"><span>🌳</span></div><div class="card-info"><strong>Whispering Woods</strong><small>Meet woodland friends</small></div></button>
+<button class="card" onclick="kingdom(2)"><div class="art c3"><span>💎</span></div><div class="card-info"><strong>Crystal Cove</strong><small>Explore underwater magic</small></div></button>
+<button class="card" onclick="kingdom(3)"><div class="art c4"><span>🌙</span></div><div class="card-info"><strong>Starlight Mountains</strong><small>Discover the stars</small></div></button>
+</section>
+
+<section class="features">
+<button class="feature" onclick="openPanel('wardrobe')"><span>👑</span><div><strong>Zima's Wardrobe</strong><small>Unlock magical looks</small></div></button>
+<button class="feature" onclick="openPanel('rewards')"><span>🎁</span><div><strong>Star Rewards</strong><small>Celebrate achievements</small></div></button>
+<button class="feature" onclick="openPanel('meter')"><span>🔔</span><div><strong>Noise Meter</strong><small>Find our just-right volume</small></div></button>
+</section>
+</main>
+<footer>Made for curious minds, kind hearts and big imaginations ✨</footer>
+</div>
+
+<div class="panel" id="worlds"><div class="dialog"><div class="dialog-head"><h2>🌈 Explore the kingdoms</h2><button class="close" onclick="closePanels()">×</button></div><p class="muted">Choose a world and discover its friendly inhabitants!</p><div class="row"><button class="btn pink" onclick="kingdom(0)">🏰 Castle</button><button class="btn" onclick="kingdom(1)">🌳 Woods</button><button class="btn" onclick="kingdom(2)">💎 Cove</button><button class="btn" onclick="kingdom(3)">🌙 Mountains</button></div><div id="worldText"></div></div></div>
+
+<div class="panel" id="wardrobe"><div class="dialog"><div class="dialog-head"><h2>👑 Zima's Wardrobe</h2><button class="close" onclick="closePanels()">×</button></div><p class="muted">Spend stars to unlock special accessories!</p><div class="shop" id="shop"></div></div></div>
+
+<div class="panel" id="rewards"><div class="dialog"><div class="dialog-head"><h2>🌟 Star Rewards</h2><button class="close" onclick="closePanels()">×</button></div><p class="muted">Celebrate effort, kindness, teamwork and learning.</p><div class="row"><button class="btn gold" onclick="award(1)">+1 star</button><button class="btn gold" onclick="award(5)">+5 stars</button><button class="btn gold" onclick="award(10)">+10 stars</button></div><p>⭐ Total stars: <b id="rewardStars">0</b></p><p class="muted">Every brilliant effort deserves celebrating!</p></div></div>
+
+<div class="panel" id="meter"><div class="dialog"><div class="dialog-head"><h2>🔔 Sound Garden</h2><button class="close" onclick="stopMeter();closePanels()">×</button></div><p class="muted">A gentle classroom volume guide. It smooths sound changes instead of reacting to every little noise.</p><div class="meter"><div class="number" id="number">—</div><div class="gauge"><div class="fill" id="fill"></div></div><h3 id="status">Ready when you are</h3><p class="muted" id="hint">Start listening and allow microphone access.</p></div><div class="row"><button class="btn pink" onclick="startMeter()">Start listening</button><button class="btn" onclick="calibrate()">Calibrate quiet room</button><button class="btn" onclick="stopMeter()">Stop</button></div><p class="muted">Microphone audio is processed in this browser only. Nothing is recorded or uploaded. HTTPS is required.</p></div></div>
+
+<div class="panel" id="teacher"><div class="dialog"><div class="dialog-head"><h2>⚙ Teacher Centre</h2><button class="close" onclick="closePanels()">×</button></div>
+<label class="field">Class name<input id="className" placeholder="Year 1B"></label>
+<label class="field">Welcome heading<input id="headingInput" placeholder="Welcome, explorers!"></label>
+<div class="row"><button class="btn pink" onclick="saveSettings()">Save settings</button><button class="btn gold" onclick="award(5)">Award 5 stars</button></div>
+<hr>
+<p class="muted">Class progress</p><p>Current stars: ⭐ <b id="teacherStars">0</b></p>
+<button class="btn" onclick="exportProgress()">Download progress</button>
+<button class="btn" onclick="if(confirm('Reset stars?')){state.stars=0;save();render()}">Reset stars</button>
+<p class="muted">Settings and stars are saved in this browser. This version does not sync between devices.</p>
+</div></div>
+
+<div class="panel" id="detail"><div class="dialog"><div class="dialog-head"><h2 id="detailTitle"></h2><button class="close" onclick="closePanels()">×</button></div><div id="detailText"></div></div></div>
 
 <script>
-const kingdoms = [
- {id:0,name:"Candy Kingdom",cost:0,description:"A sweet, sparkling land full of colourful towers and friendly candy creatures.",friends:[["Pip","A cheerful little candy fox."],["Mallow","A soft and sleepy marshmallow friend."]],art:"castle"},
- {id:1,name:"Enchanted Forest",cost:50,description:"Explore giant trees, hidden homes, glowing flowers and woodland friends.",friends:[["Fern","A brave little forest bunny."],["Moss","A gentle tree-dwelling creature."]],art:"tree"},
- {id:2,name:"Sky Islands",cost:120,description:"Float among the clouds, visit sky castles and meet the flying island friends.",friends:[["Nimbus","A playful cloud creature."],["Pipwing","A tiny adventurous sky bird."]],art:"island"},
- {id:3,name:"Crystal Cave",cost:200,description:"Discover glittering caves, magical crystals and glowing underground friends.",friends:[["Glimmer","A bright crystal-loving creature."],["Pebble","A tiny cave explorer."]],art:"crystal"}
+const defaults={stars:0,owned:[],className:'',heading:'Welcome, explorers!'};
+let state={...defaults,...JSON.parse(localStorage.getItem('mbw')||'{}')};
+function save(){localStorage.setItem('mbw',JSON.stringify(state))}
+function render(){
+ document.getElementById('stars').textContent=state.stars;
+ document.getElementById('rewardStars').textContent=state.stars;
+ document.getElementById('teacherStars').textContent=state.stars;
+ document.getElementById('welcome').textContent=state.heading;
+ document.getElementById('className').value=state.className;
+ document.getElementById('headingInput').value=state.heading;
+ renderShop();
+}
+function award(n){state.stars+=n;save();render()}
+function openPanel(id){closePanels();document.getElementById(id).classList.add('open')}
+function closePanels(){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('open'))}
+document.querySelectorAll('.panel').forEach(p=>p.addEventListener('click',e=>{if(e.target===p){stopMeter();closePanels()}}));
+function saveSettings(){state.className=document.getElementById('className').value;state.heading=document.getElementById('headingInput').value||'Welcome, explorers!';save();render();alert('Classroom settings saved!')}
+const worlds=[
+ ['Cloudtop Castle','🏰','Meet Pip, the little cloud fox! Explore floating islands, castle towers and magical waterfalls.'],
+ ['Whispering Woods','🌳','Meet Moss, the tiny forest bear! Find glowing mushrooms, secret trails and woodland homes.'],
+ ['Crystal Cove','💎','Meet Bubbles, the sea sprite! Discover colourful coral, shimmering crystals and underwater caves.'],
+ ['Starlight Mountains','🌙','Meet Nova, the star owl! Explore the observatory and discover constellations.']
 ];
-const costumes = [
- {id:"hat",name:"Starry Wizard Hat",type:"hat",cost:20,art:"wizard"},
- {id:"glasses",name:"Round Glasses",type:"glasses",cost:15,art:"glasses"},
- {id:"bow",name:"Purple Bow",type:"bow",cost:15,art:"bow"},
- {id:"scarf",name:"Explorer Scarf",type:"scarf",cost:25,art:"scarf"},
- {id:"crown",name:"Little Crown",type:"crown",cost:40,art:"crown"},
- {id:"backpack",name:"Adventure Backpack",type:"backpack",cost:30,art:"bag"},
- {id:"wings",name:"Sparkle Wings",type:"wings",cost:50,art:"wings"},
- {id:"sleep",name:"Cosy Pyjamas",type:"sleep",cost:35,art:"pjs"}
-];
-let state={points:0,className:"Year 1B",friendName:"Zima",sensitivity:3,challenge:2,rate:5,owned:[],equipped:[],unlocked:[0],background:null};
-let audioContext=null,analyser=null,micStream=null,raf=null;
-let listening=false,baseline=0,noiseAverage=0,noiseHistory=[],quietSeconds=0,lastFrame=0,lastReward=0,calibrationSamples=[];
-const $=id=>document.getElementById(id);
-function loadState(){
- try{const saved=JSON.parse(localStorage.getItem("mbw_zima_v1")||"null");if(saved)state={...state,...saved};}catch(e){}
-}
-function saveState(){localStorage.setItem("mbw_zima_v1",JSON.stringify(state));}
-function toast(message){const el=$("toast");el.textContent=message;el.style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.style.display="none",2500);}
-function showView(id){
- document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));
- document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.view===id));
- if(id==="dress")renderCostumes();
- if(id==="worlds")renderWorlds();
- if(id==="teacher")syncSettings();
- window.scrollTo({top:0,behavior:"smooth"});
-}
-document.querySelectorAll(".nav").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
-function updatePoints(){
- ["pointsTop","wardrobePoints","rewardPoints"].forEach(id=>$(id).textContent=state.points);
- $("classNameSide").textContent=state.className;
- $("zimaNameTop").textContent=state.friendName;
- $("wardrobeName").textContent=state.friendName;
- $("friendNameInput").value=state.friendName;
- $("classNameInput").value=state.className;
-}
-function renderKingdoms(target){
- $(target).innerHTML=kingdoms.map(k=>{
- const unlocked=state.unlocked.includes(k.id);
- const art={castle:"♜",tree:"♧",island:"☁",crystal:"◆"}[k.art];
- return `<div class="kingdom ${unlocked?"":"locked"}">
- <div class="king-art"><span>${art}</span></div>
- <h3>${k.name}</h3><p>${unlocked?"Ready to explore!":"Unlock at "+k.cost+" stars"}</p>
- <button class="action ${unlocked?"green":"secondary"}" onclick="openKingdom(${k.id})">${unlocked?"Explore →":"Unlock"}</button>
- </div>`;
- }).join("");
-}
-function renderWorlds(){renderKingdoms("worldKingdoms");}
-function openKingdom(id){
- const k=kingdoms[id];
- if(!state.unlocked.includes(id)){
-  if(state.points<k.cost){toast("You need "+(k.cost-state.points)+" more stars!");return;}
-  state.points-=k.cost;state.unlocked.push(id);saveState();updatePoints();renderKingdoms("homeKingdoms");renderWorlds();
- }
- $("worldTitle").textContent=k.name;
- $("worldDescription").textContent=k.description;
- $("worldFriends").innerHTML=k.friends.map((f,i)=>`<div class="character-card"><div style="font-size:52px">${i===0?"✿":"❀"}</div><strong>${f[0]}</strong><p>${f[1]}</p></div>`).join("");
- $("modalTitle").textContent="Welcome to "+k.name+"!";
- $("modalText").textContent=k.description+" Meet your new friends!";
- $("modalFriends").innerHTML=k.friends.map((f,i)=>`<div class="character-card"><div style="font-size:55px">${i===0?"✿":"❀"}</div><strong>${f[0]}</strong><p>${f[1]}</p></div>`).join("");
- $("kingdomModal").classList.add("show");
- saveState();
-}
-function closeModal(){$("kingdomModal").classList.remove("show");}
-function renderCostumes(){
- $("costumeGrid").innerHTML=costumes.map(c=>{
- const owned=state.owned.includes(c.id),equipped=state.equipped.includes(c.id);
- return `<div class="costume"><span class="item-art">${c.art==="wizard"?"♜":c.art==="glasses"?"◉":c.art==="bow"?"🎀":c.art==="scarf"?"〰":c.art==="crown"?"♛":c.art==="bag"?"▣":c.art==="wings"?"✧":"☾"}</span>
- <h3>${c.name}</h3><p>${c.cost} stars</p>
- <button class="action ${equipped?"green":"secondary"}" onclick="buyOrWear('${c.id}')">${equipped?"Wearing":owned?"Wear":"Unlock"}</button></div>`;
- }).join("");
-}
-function buyOrWear(id){
- const c=costumes.find(x=>x.id===id);
- if(!state.owned.includes(id)){
-  if(state.points<c.cost){toast("You need more stars for this!");return;}
-  state.points-=c.cost;state.owned.push(id);toast(c.name+" unlocked!");
- }
- if(state.equipped.includes(id))state.equipped=state.equipped.filter(x=>x!==id);
- else state.equipped.push(id);
- saveState();updatePoints();renderCostumes();
- $("equippedText").textContent=state.equipped.length? "Zima is wearing: "+state.equipped.map(x=>costumes.find(c=>c.id===x).name).join(", "):"Zima's original look is back!";
-}
-function syncSettings(){
- $("classNameInput").value=state.className;
- $("friendNameInput").value=state.friendName;
- $("teacherSensitivity").value=state.sensitivity;
- $("sensitivity").value=state.sensitivity;
- $("challengeLength").value=state.challenge;
- $("pointsRate").value=state.rate;
-}
-function saveSettings(){
- state.className=$("classNameInput").value.trim()||"Our Class";
- state.friendName=$("friendNameInput").value.trim()||"Zima";
- state.sensitivity=Number($("teacherSensitivity").value);
- state.challenge=Number($("challengeLength").value);
- state.rate=Math.max(1,Math.min(20,Number($("pointsRate").value)||5));
- $("sensitivity").value=state.sensitivity;
- saveState();updatePoints();updateSensitivityText();toast("Your classroom settings are saved!");
-}
-function resetPoints(){
- if(!confirm("Reset all class stars and unlocked kingdoms?"))return;
- state.points=0;state.owned=[];state.equipped=[];state.unlocked=[0];
- saveState();updatePoints();renderKingdoms("homeKingdoms");renderWorlds();renderCostumes();toast("Class stars have been reset.");
-}
-function updateSensitivityText(){
- const names=["Very gentle","Gentle","Gentle","Balanced","Balanced","Balanced","More sensitive","More sensitive","Sensitive","Very sensitive"];
- $("sensitivityText").textContent=names[state.sensitivity-1];
-}
-$("sensitivity").addEventListener("input",e=>{
- state.sensitivity=Number(e.target.value);
- $("teacherSensitivity").value=state.sensitivity;
- updateSensitivityText();saveState();
-});
-$("teacherSensitivity").addEventListener("input",e=>{
- state.sensitivity=Number(e.target.value);
- $("sensitivity").value=state.sensitivity;
- updateSensitivityText();saveState();
-});
-async function toggleMic(){
- if(listening){stopMic();return;}
+function kingdom(i){closePanels();document.getElementById('detailTitle').textContent=worlds[i][0];document.getElementById('detailText').innerHTML=`<div style="font-size:90px;text-align:center;padding:15px">${worlds[i][1]}</div><p class="muted">${worlds[i][2]}</p><button class="btn gold" onclick="award(1)">Earn a discovery star ⭐</button>`;openPanel('detail')}
+const items=[['🌸','Flower crown',5],['👑','Royal crown',8],['🧙','Wizard hat',10],['🤓','Star glasses',6],['🎀','Sparkle bow',5],['🦸','Adventure cape',12],['❄️','Ice accessory',9],['🪽','Rainbow wings',15]];
+function renderShop(){document.getElementById('shop').innerHTML=items.map((x,i)=>{let own=state.owned.includes(i);return `<div class="item"><div>${x[0]}</div><b>${x[1]}</b><p>⭐ ${x[2]}</p><button ${own?'disabled':''} onclick="buy(${i})">${own?'Unlocked':'Unlock'}</button></div>`}).join('')}
+function buy(i){let x=items[i];if(state.owned.includes(i))return;if(state.stars<x[2]){alert('You need more stars!');return}state.stars-=x[2];state.owned.push(i);save();render()}
+function exportProgress(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.download='class-progress.json';a.click();URL.revokeObjectURL(a.href)}
+let stream,ctx,analyser,frame,history=[],baseline=0,above=0;
+async function startMeter(){
  try{
-  micStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:false}});
-  audioContext=new (window.AudioContext||window.webkitAudioContext)();
-  const source=audioContext.createMediaStreamSource(micStream);
-  analyser=audioContext.createAnalyser();analyser.fftSize=2048;
-  source.connect(analyser);
-  listening=true;lastFrame=performance.now();noiseHistory=[];quietSeconds=0;
-  $("micButton").textContent="Stop listening";
-  $("micHelp").textContent="Listening! Try to keep the classroom comfortably calm.";
-  $("speech").innerHTML="I'm listening! Let's see how calmly we can work together!<small>Zima is cheering you on!</small>";
-  raf=requestAnimationFrame(readNoise);
- }catch(err){
-  $("micHelp").textContent="Microphone access wasn't available. Check Safari's microphone permission and try again.";
-  toast("Please allow microphone access in Safari settings.");
- }
+  stream=await navigator.mediaDevices.getUserMedia({audio:true});
+  ctx=new AudioContext();analyser=ctx.createAnalyser();analyser.fftSize=1024;
+  ctx.createMediaStreamSource(stream).connect(analyser);
+  history=[];baseline=0;measure();
+ }catch(e){document.getElementById('hint').textContent='Please allow microphone access in your browser settings.'}
 }
-function stopMic(){
- listening=false;
- if(raf)cancelAnimationFrame(raf);
- if(micStream)micStream.getTracks().forEach(t=>t.stop());
- if(audioContext)audioContext.close();
- micStream=null;audioContext=null;analyser=null;
- $("micButton").textContent="Start listening";
- $("noiseStatus").textContent="Paused";
- $("noiseNumber").textContent="Microphone is off";
- $("speech").innerHTML="Thanks for helping, adventurers!<small>We can start another challenge whenever you're ready.</small>";
+function measure(){
+ if(!analyser)return;
+ let data=new Uint8Array(analyser.fftSize);analyser.getByteTimeDomainData(data);
+ let sum=0;for(let v of data){let n=(v-128)/128;sum+=n*n}
+ let raw=Math.sqrt(sum/data.length)*350;
+ history.push(raw);if(history.length>20)history.shift();
+ let avg=history.reduce((a,b)=>a+b,0)/history.length;
+ let value=Math.min(100,Math.round(avg));
+ document.getElementById('number').textContent=value;
+ document.getElementById('fill').style.width=value+'%';
+ let loud=avg-baseline>25;
+ if(loud)above++;else above=0;
+ let label=above>12?'A little too loud':value<12?'Lovely and calm':'Learning voices';
+ document.getElementById('status').textContent=label;
+ document.getElementById('hint').textContent=label==='A little too loud'?'Let’s bring our voices down together.':label==='Lovely and calm'?'Great listening, everyone!':'Nice classroom voices. Keep it comfortable.';
+ frame=requestAnimationFrame(measure);
 }
-function calibrate(){
- if(!listening){toast("Start listening first, then calibrate.");return;}
- calibrationSamples=[];
- $("noiseStatus").textContent="Calibrating...";
- $("noiseNumber").textContent="Measuring normal classroom background sound...";
- setTimeout(()=>{
-  if(!calibrationSamples.length)return;
-  calibrationSamples.sort((a,b)=>a-b);
-  baseline=calibrationSamples[Math.floor(calibrationSamples.length*.6)];
-  toast("Calibration complete! Zima is ready.");
- },5000);
-}
-function readNoise(){
- if(!listening||!analyser)return;
- const data=new Uint8Array(analyser.fftSize);
- analyser.getByteTimeDomainData(data);
- let sum=0;
- for(let i=0;i<data.length;i++){const v=(data[i]-128)/128;sum+=v*v;}
- const rms=Math.sqrt(sum/data.length);
- const raw=Math.min(100,Math.max(0,rms*420));
- noiseAverage=noiseAverage*.88+raw*.12;
- noiseHistory.push(noiseAverage);
- if(noiseHistory.length>18)noiseHistory.shift();
- if(calibrationSamples.length<100)calibrationSamples.push(raw);
- const now=performance.now();
- const dt=Math.min(.1,(now-lastFrame)/1000||0);lastFrame=now;
- const sens=state.sensitivity;
- // A forgiving, adaptive threshold. Short bursts are averaged rather than treated as sustained noise.
- const threshold= Math.max(7,baseline+ 9 + (10-sens)*2.2);
- const sustained=noiseHistory.length>=10?noiseHistory.reduce((a,b)=>a+b,0)/noiseHistory.length:noiseAverage;
- const level=Math.min(100,Math.max(0,(sustained/Math.max(threshold*2,20))*100));
- $("noiseFill").style.width=level+"%";
- $("noiseNumber").textContent="Sound level: "+Math.round(sustained)+" · Listening for sustained noise";
- if(sustained<threshold){
-  quietSeconds+=dt;
-  $("noiseFill").style.background="linear-gradient(90deg,#83d65e,#b5e66c)";
-  $("noiseStatus").textContent="Just right!";
-  $("speech").innerHTML="You're doing brilliantly! Keep working together!<small>Zima is collecting stars with you.</small>";
-  if(quietSeconds>=30 && now-lastReward>29000){
-   const earned=state.rate;
-   state.points+=earned;lastReward=now;saveState();updatePoints();
-   toast("Amazing teamwork! +"+earned+" stars!");
-  }
- }else if(sustained<threshold*1.65){
-  $("noiseFill").style.background="linear-gradient(90deg,#f6d56d,#f5a95f)";
-  $("noiseStatus").textContent="A little louder";
-  $("speech").innerHTML="We're getting a little louder. Can we find our calm voices again?<small>You've got this!</small>";
- }else{
-  $("noiseFill").style.background="linear-gradient(90deg,#f4a18d,#ed718c)";
-  $("noiseStatus").textContent="Let's try a calmer sound";
-  $("speech").innerHTML="Oops! It's getting noisy. Let's take a breath and try again together!<small>No worries. We can start fresh.</small>";
- }
- raf=requestAnimationFrame(readNoise);
-}
-$("backgroundUpload").addEventListener("change",e=>{
- const file=e.target.files[0];if(!file)return;
- if(!file.type.startsWith("image/")){toast("Please choose an image.");return;}
- const reader=new FileReader();
- reader.onload=()=>{
-  state.background=reader.result;
-  document.body.style.backgroundImage=`url("${reader.result}")`;
-  document.body.classList.add("custom-bg");
-  saveState();toast("Your new background is ready!");
- };
- reader.readAsDataURL(file);
-});
-function clearBackground(){
- state.background=null;document.body.style.backgroundImage="";
- document.body.classList.remove("custom-bg");
- $("backgroundUpload").value="";saveState();toast("Original magical background restored.");
-}
-function restoreBackground(){
- if(state.background){
-  document.body.style.backgroundImage=`url("${state.background}")`;
-  document.body.classList.add("custom-bg");
- }
-}
-loadState();
-updatePoints();
-updateSensitivityText();
-renderKingdoms("homeKingdoms");
-renderWorlds();
-renderCostumes();
-syncSettings();
-restoreBackground();
+function calibrate(){if(history.length){baseline=history.reduce((a,b)=>a+b,0)/history.length;document.getElementById('hint').textContent='Quiet-room level saved!'}}
+function stopMeter(){if(frame)cancelAnimationFrame(frame);frame=null;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;if(ctx)ctx.close();ctx=null;analyser=null;document.getElementById('number').textContent='—';document.getElementById('status').textContent='Paused';document.getElementById('fill').style.width='0%'}
+render();
 </script>
 </body>
 </html>
