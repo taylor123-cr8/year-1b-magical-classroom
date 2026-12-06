@@ -237,6 +237,19 @@ function measure(){
 function calibrate(){if(history.length){baseline=history.reduce((a,b)=>a+b,0)/history.length;document.getElementById('hint').textContent='Quiet-room level saved!'}}
 function stopMeter(){if(frame)cancelAnimationFrame(frame);frame=null;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;if(ctx)ctx.close();ctx=null;analyser=null;document.getElementById('number').textContent='—';document.getElementById('status').textContent='Paused';document.getElementById('fill').style.width='0%'}
 render();
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#7d42d5">
+<title>Magical Block Worlds</title>
+<style>
+:root{--ink:#442078;--purple:#7c3fd1;--pink:#ff9bd2;--lav:#f4e6ff;--gold:#ffca45}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:"Trebuchet MS",Arial,sans-serif;background:#b9a4ed}
+button,input{font:inherit}button{cursor:pointer;border:0}
+ 
+ 
 </script>
 </body>
 </html>
